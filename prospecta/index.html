@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prospecta — Prospecção de Clientes</title>
+<meta name="description" content="Sistema de prospecção de clientes: busca de empresas reais, score de oportunidade, pipeline, abordagens e cadência.">
+<style>
+:root{
+  --navy:#0b1220; --navy2:#111c31; --bg:#eef1f6; --card:#fff; --ink:#14202e; --muted:#5b6b7c;
+  --line:#dde4ee; --accent:#0369a1; --accent2:#0891b2; --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+  --vss:linear-gradient(90deg,#ec4899,#f97316); --radius:14px; --shadow:0 1px 3px rgba(11,18,32,.08),0 6px 20px rgba(11,18,32,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header.top{background:var(--navy);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:40}
+.brand{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto}
+.logo{font-weight:800;font-size:21px;letter-spacing:.2px}
+.logo .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--vss);margin-left:2px}
+.brand small{display:block;color:#9fb3c8;font-size:12px;font-weight:500}
+.brand .spacer{flex:1}
+.meta-chip{background:var(--navy2);border:1px solid #22344f;color:#dbe7f5;border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+nav.tabs{background:var(--navy);position:sticky;top:64px;z-index:39}
+nav.tabs .wrap{max-width:1180px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+nav.tabs button{background:none;border:0;color:#a9bdd2;padding:12px 14px;min-height:48px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;position:relative}
+nav.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--accent2)}
+.badge{background:var(--accent2);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:5px;font-weight:700}
+.badge.red{background:var(--bad)}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 96px}
+section.tab{display:none}
+section.tab.on{display:block}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)} .cols2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.kpi .n{font-size:28px;font-weight:800}
+.kpi .l{color:var(--muted);font-size:13px;font-weight:600}
+.kpi .s{color:var(--muted);font-size:12px}
+h2.sec{font-size:18px;margin:20px 0 10px}
+h2.sec:first-child{margin-top:2px}
+.bar{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .4s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:650;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.cy{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn.wa{background:#128c4b;border-color:#128c4b;color:#fff}
+.btn.danger{color:var(--bad);border-color:#f0c9c9}
+.btn.sm{min-height:38px;padding:6px 11px;font-size:13.5px;border-radius:8px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+label.f{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:0 0 5px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],input[type=url],select,textarea{
+  width:100%;min-height:44px;padding:9px 12px;border:1px solid #c4d0de;border-radius:10px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.formgrid{display:grid;gap:12px}
+@media(min-width:640px){.formgrid{grid-template-columns:1fr 1fr} .formgrid .full{grid-column:1/-1}}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#e8eff7;color:#274b6d;white-space:nowrap}
+.pill.ok{background:#e2f4e7;color:var(--ok)} .pill.warn{background:#fdf0dc;color:var(--warn)} .pill.bad{background:#fbe4e4;color:var(--bad)}
+.pill.ex{background:#f3e8fd;color:#6d28d9}
+.score{font-weight:800;border-radius:9px;padding:3px 9px;font-size:13px;white-space:nowrap}
+.score.hi{background:#dcf2e3;color:#116332}.score.md{background:#fdf0dc;color:#92580a}.score.lo{background:#e8edf3;color:#4b5c6e}
+.lead-card{display:flex;gap:12px;align-items:flex-start}
+.lead-card h3{font-size:16px;overflow-wrap:anywhere}
+.mut{color:var(--muted)} .small{font-size:13px}
+.empty{text-align:center;padding:34px 18px;color:var(--muted)}
+.empty .big{font-size:17px;font-weight:750;color:var(--ink);margin-bottom:6px}
+.funnel{display:grid;gap:7px}
+.funnel .fr{display:grid;grid-template-columns:104px 1fr 34px;gap:9px;align-items:center;font-size:13.5px}
+.funnel .fb{height:18px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+.funnel .fb>i{display:block;height:100%;background:var(--accent)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.chart .colb{width:100%;max-width:44px;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:6px 6px 0 0;min-height:3px}
+.chart .cl{font-size:11px;color:var(--muted);font-weight:650}
+.chart .cv{font-size:12px;font-weight:800}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(238px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;align-items:start}
+.kcol{background:#e3e9f2;border-radius:var(--radius);padding:10px;min-height:120px}
+.kcol.over{outline:3px dashed var(--accent2);outline-offset:-3px}
+.kcol h3{font-size:13.5px;text-transform:uppercase;letter-spacing:.5px;color:#33506e;display:flex;justify-content:space-between;padding:2px 4px 9px}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:9px;box-shadow:var(--shadow);cursor:grab}
+.kcard h4{margin:0 0 3px;font-size:14.5px;overflow-wrap:anywhere}
+.kcard .acts{display:flex;gap:5px;margin-top:9px}
+.kcard .acts .btn{flex:1;min-height:38px;padding:4px 6px;font-size:12.5px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.drawer-bg{position:fixed;inset:0;background:rgba(11,18,32,.55);z-index:60;display:none}
+.drawer-bg.on{display:block}
+.drawer{position:fixed;z-index:61;right:0;top:0;bottom:0;width:min(560px,100vw);background:#fff;overflow-y:auto;padding:18px;box-shadow:-8px 0 30px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s}
+.drawer.on{transform:none}
+.timeline{border-left:3px solid var(--line);margin:8px 0 0 6px;padding-left:16px;display:grid;gap:11px}
+.timeline .ev{position:relative}
+.timeline .ev::before{content:"";position:absolute;left:-22.5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent2)}
+.msgbox{background:#f6f9fc;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:90;font-weight:650;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%)}
+.alert{border-radius:12px;padding:13px 15px;margin:12px 0;font-weight:600}
+.alert.err{background:#fbe4e4;color:#7f1d1d;border:1px solid #f0c9c9}
+.alert.info{background:#e3f0fa;color:#174a6b;border:1px solid #bcd8ee}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:42px;padding:7px 13px;border-radius:999px;border:1px solid #c4d0de;background:#fff;font-weight:650;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.check{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.task{display:flex;gap:11px;align-items:flex-start}
+.task.done{opacity:.55}.task.done .tt{text-decoration:line-through}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 16px 30px}
+@media(max-width:719px){
+  header.top{top:0;padding:11px 14px 8px}
+  nav.tabs{position:fixed;bottom:0;top:auto;left:0;right:0;box-shadow:0 -4px 18px rgba(11,18,32,.25);padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs .wrap{padding:0 2px}
+  nav.tabs button{flex:1;padding:10px 2px;font-size:12px;min-height:54px;border-bottom:0;border-top:3px solid transparent}
+  nav.tabs button[aria-selected="true"]{border-top-color:var(--accent2)}
+  .badge{margin-left:2px;padding:0 5px}
+  main{padding-bottom:110px}
+}
+
+#buscaGlobal::placeholder{color:#8fa6bd}
+#bgResultados{position:fixed;z-index:80;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(11,18,32,.25);max-height:60vh;overflow:auto;display:none;min-width:min(420px,92vw)}
+#bgResultados button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 14px;cursor:pointer;min-height:48px}
+#bgResultados button:hover{background:#f2f7fc}
+.audit{display:grid;gap:4px}
+.audit label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border-radius:9px;background:#f6f9fc;cursor:pointer;font-weight:600}
+.print-area{display:none}
+@media print{body>*{display:none!important}body>.print-area{display:block!important;color:#000;font-size:14px;padding:24px}.print-area h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <span class="logo">Prospecta<span class="dot"></span></span>
+      <small>Prospecção de clientes · VSS Cap</small>
+    </div>
+    <div class="spacer"></div>
+    <input type="text" id="buscaGlobal" placeholder="Buscar lead… (Ctrl+K)" aria-label="Busca global de leads" style="max-width:210px;min-height:40px;background:#111c31;border-color:#22344f;color:#fff">
+    <span class="meta-chip" id="metaChip">Meta de hoje: 0/10</span>
+  </div>
+</header>
+<nav class="tabs" aria-label="Navegação principal">
+  <div class="wrap" id="tabBar">
+    <button data-tab="inicio" aria-selected="true">Início</button>
+    <button data-tab="buscar" aria-selected="false">Buscar</button>
+    <button data-tab="leads" aria-selected="false">Leads<span class="badge" id="bdLeads" hidden>0</span></button>
+    <button data-tab="pipeline" aria-selected="false">Pipeline</button>
+    <button data-tab="abordagens" aria-selected="false">Abordagens</button>
+    <button data-tab="tarefas" aria-selected="false">Tarefas<span class="badge red" id="bdTarefas" hidden>0</span></button>
+    <button data-tab="mais" aria-selected="false">Mais</button>
+    <button data-tab="config" aria-selected="false">Config</button>
+  </div>
+</nav>
+<main>
+  <section class="tab on" id="tab-inicio" aria-label="Início"></section>
+  <section class="tab" id="tab-buscar" aria-label="Buscar leads"></section>
+  <section class="tab" id="tab-leads" aria-label="Leads"></section>
+  <section class="tab" id="tab-pipeline" aria-label="Pipeline"></section>
+  <section class="tab" id="tab-abordagens" aria-label="Abordagens"></section>
+  <section class="tab" id="tab-tarefas" aria-label="Tarefas"></section>
+  <section class="tab" id="tab-mais" aria-label="Relatórios e mais"></section>
+  <section class="tab" id="tab-config" aria-label="Configurações"></section>
+</main>
+<footer>Dados salvos neste aparelho/navegador (localStorage). Faça backup em Config → Exportar JSON. Busca de empresas: OpenStreetMap · CNPJ: BrasilAPI.</footer>
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Detalhe do lead"></aside>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============ núcleo / estado ============ */
+const LS_KEY="prospecta.v1";
+const ETAPAS=["Novo","Qualificado","Contatado","Respondeu","Reunião","Proposta","Fechado","Perdido"];
+const NICHOS={
+ "Mercados":{sel:['shop"="supermarket','shop"="convenience','shop"="grocery'],dor:"cliente procura preço e horário no Google e não encontra vocês",ticket:8},
+ "Farmácias":{sel:['amenity"="pharmacy'],dor:"quem precisa de remédio busca no celular e cai no concorrente que aparece primeiro",ticket:8},
+ "Restaurantes":{sel:['amenity"="restaurant','amenity"="fast_food'],dor:"cardápio e pedido presos no WhatsApp, sem página própria para o cliente achar vocês",ticket:9},
+ "Clínicas":{sel:['amenity"="clinic','healthcare"="clinic','amenity"="doctors','amenity"="dentist'],dor:"paciente quer agendar online e acaba ligando para outra clínica",ticket:10},
+ "Salões de beleza":{sel:['shop"="hairdresser','shop"="beauty'],dor:"agenda no caderno e cliente novo não encontra horário nem serviços online",ticket:7},
+ "Oficinas":{sel:['shop"="car_repair'],dor:"cliente pesquisa oficina no Google e escolhe quem tem site, fotos e avaliações organizadas",ticket:7},
+ "Pet shops":{sel:['shop"="pet'],dor:"tutor quer agendar banho e tosa pelo celular, sem precisar ligar",ticket:7},
+ "Academias":{sel:['leisure"="fitness_centre','amenity"="gym'],dor:"aluno novo compara planos no celular e se cadastra onde é mais fácil",ticket:9},
+ "Imobiliárias":{sel:['office"="estate_agent'],dor:"imóvel bom sem página própria perde para portal que cobra caro por lead",ticket:10},
+ "Lojas de roupas":{sel:['shop"="clothes'],dor:"coleção nova só no Instagram, sem catálogo para o cliente comprar pelo link",ticket:8},
+ "Padarias":{sel:['shop"="bakery'],dor:"encomenda de bolo e salgados perdida entre mensagens do WhatsApp",ticket:6},
+ "Materiais de construção":{sel:['shop"="doityourself','shop"="hardware','shop"="trade'],dor:"obra pede orçamento rápido e compra de quem responde com catálogo organizado",ticket:9},
+ "Outro":{sel:[],dor:"cliente busca no celular e não encontra vocês com facilidade",ticket:6}
+};
+const OFERTAS={
+ "Site profissional":"um site profissional rápido, com WhatsApp direto e aparecendo no Google",
+ "Sistema de gestão":"um sistema de gestão sob medida para organizar pedidos, clientes e rotina",
+ "Automação com IA":"automação com IA para responder clientes e organizar atendimentos sem perder venda",
+ "Loja / catálogo online":"um catálogo online com pedido direto no seu WhatsApp",
+ "Agendamento online":"agendamento online para o cliente marcar horário sozinho, 24h"
+};
+let S=load();
+function load(){
+  try{const raw=localStorage.getItem(LS_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.leads))return d;}}catch(e){}
+  return {leads:[],messages:[],tasks:[],campaigns:[],respostas:null,config:{nome:"Jonathan Ventura",empresa:"VSS Cap",whatsapp:"",instagram:"@jonathanventura758",oferta:"Site profissional",meta:10,assinatura:"Jonathan Ventura · VSS Cap\nSites, sistemas e automações com IA"}};
+}
+S.campaigns=S.campaigns||[];S.messages=S.messages||[];S.tasks=S.tasks||[];
+const OFERTAS_PADRAO=[["Site profissional","um site profissional rápido, com WhatsApp direto e aparecendo no Google",1490,"7 a 10 dias"],["Sistema sob medida","um sistema sob medida para organizar pedidos, clientes e a rotina da empresa",3490,"15 a 30 dias"],["Automação com IA/WhatsApp","automação com IA no WhatsApp para responder clientes e não perder venda fora do horário",1990,"7 a 14 dias"],["Catálogo/loja online","um catálogo online com pedido direto no seu WhatsApp",1290,"5 a 7 dias"],["Agendamento online","agendamento online para o cliente marcar horário sozinho, 24h",990,"5 a 7 dias"],["PDV/frente de caixa","um PDV simples e rápido para o caixa, com controle de estoque e relatórios",2490,"10 a 15 dias"]];
+if(!Array.isArray(S.config.ofertas)||!S.config.ofertas.length)S.config.ofertas=OFERTAS_PADRAO.map(o=>({nome:o[0],desc:o[1],preco:o[2],prazo:o[3]}));
+const RESPOSTAS_PADRAO=[
+ {titulo:"Objeção: preço",texto:"Entendo, {empresa}. É justamente por isso que trabalho com valor fechado e sem mensalidade escondida: você sabe quanto investe e o retorno vem de não perder cliente que hoje não encontra vocês. Se fizer sentido, parcelo e a gente começa pelo essencial. Quer que eu monte a proposta enxuta?"},{titulo:"Objeção: já tenho site",texto:"Que bom! Nesse caso meu trabalho é fazer o site vender mais: aparecer no Google, abrir rápido no celular e levar direto pro WhatsApp. Posso fazer uma análise gratuita do site atual e te mostrar 3 pontos de melhoria, sem compromisso. Topa?"},
+ {titulo:"Objeção: vou pensar",texto:"Claro, sem pressa. Só te deixo um dado: enquanto decide, quem busca {nicho} em {cidade} encontra o concorrente. Te mando um resumo de 1 página pra facilitar a decisão e falo contigo em 3 dias, pode ser?"},
+ {titulo:"Manda no WhatsApp",texto:"Perfeito! Te mando agora um resumo curto com o que faria pela {empresa}, valor e prazo. Se gostar, a gente marca 15 min pra fechar os detalhes. {assinatura}"},
+ {titulo:"Pedir reunião",texto:"Pra não tomar seu tempo por mensagem: 15 minutos por ligação ou vídeo e eu te mostro exatamente como ficaria pra {empresa}, com valor fechado. Amanhã de manhã ou à tarde, o que fica melhor?"},
+ {titulo:"Encerramento educado",texto:"Sem problemas, agradeço a atenção! Fico à disposição quando quiser fortalecer a presença da {empresa} online. Sucesso aí! {assinatura}"}];
+if(!Array.isArray(S.respostas)||!S.respostas.length)S.respostas=JSON.parse(JSON.stringify(RESPOSTAS_PADRAO));
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast("Armazenamento cheio — exporte um backup em Config.");}}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const addDias=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const fmtData=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7)+"/"+iso.slice(0,4):"—";
+const fmtTel=t=>{const d=String(t||"").replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");if(d.length===11)return"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);if(d.length===10)return"("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);return t||"";};
+const waNum=t=>{let d=String(t||"").replace(/\D/g,"");if(d.startsWith("0"))d=d.slice(1);if(d.length===10||d.length===11)d="55"+d;return d.length>=12?d:"";};
+const normTxt=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+let toastTimer=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),3400);}
+function leadById(id){return S.leads.find(l=>l.id===id);}
+function novoLead(d){return Object.assign({id:uid(),empresa:"",contato:"",telefone:"",email:"",site:"",instagram:"",nicho:"Outro",cidade:"",uf:"",endereco:"",horario:"",cnpj:"",cnae:"",situacao:"",porte:"",abertura:"",etapa:"Novo",valor:0,tags:[],notas:"",followup:"",fonte:"Manual",exemplo:false,optout:false,motivoPerda:"",campanhaId:"",auditoria:null,qualif:{dor:"",processo:"",decisor:"",prazo:"",orcamento:""},proposta:null,criadoEm:hojeISO(),timeline:[{data:hojeISO(),tipo:"sistema",texto:"Lead criado ("+(d&&d.fonte?d.fonte:"Manual")+")."}]},d||{});}
+function atividade(lead,texto,tipo){lead.timeline.push({data:hojeISO(),tipo:tipo||"nota",texto});}
+function dedupeKey(l){return normTxt(l.empresa)+"|"+String(l.telefone||"").replace(/\D/g,"").slice(-9);}
+function jaExiste(cand){const k=dedupeKey(cand);return S.leads.some(l=>dedupeKey(l)===k||(cand.cnpj&&l.cnpj&&l.cnpj.replace(/\D/g,"")===cand.cnpj.replace(/\D/g,"")));}
+/* ============ score ============ */
+function scoreLead(l){
+  const itens=[];let total=0;
+  const add=(label,p,max)=>{itens.push({label,pontos:p,max});total+=p;};
+  const site=String(l.site||"").trim();
+  if(!site)add("Sem site — oportunidade direta de venda",26,26);
+  else if(/facebook|instagram|linktr|wa\.me|whatsapp/i.test(site))add("Só rede social/link, sem site próprio",18,26);
+  else add("Já tem site próprio (venda é melhoria/sistema)",6,26);
+  if(!String(l.instagram||"").trim())add("Sem Instagram cadastrado",8,8);else add("Tem Instagram (dá para abordar lá)",4,8);
+  const tel=String(l.telefone||"").replace(/\D/g,"");
+  if(tel.length>=10)add("Tem telefone/WhatsApp para abordar",18,18);else add("Sem telefone — abordagem difícil",0,18);
+  if(String(l.email||"").includes("@"))add("Tem e-mail",8,8);else add("Sem e-mail",0,8);
+  const tk=(NICHOS[l.nicho]||NICHOS["Outro"]).ticket;
+  add("Ticket potencial do nicho ("+l.nicho+")",tk,10);
+  if(/ativa/i.test(l.situacao||""))add("Empresa ativa na Receita",10,10);
+  else if(l.situacao)add("Situação cadastral: "+l.situacao,2,10);
+  else add("Situação cadastral desconhecida",5,10);
+  if(l.abertura){const anos=(Date.now()-new Date(l.abertura+"T12:00:00"))/31557600000;
+    if(anos>=2)add("Empresa estabelecida ("+Math.floor(anos)+" anos)",8,8);
+    else if(anos>=0.5)add("Empresa jovem ("+Math.max(1,Math.round(anos*12))+" meses)",6,8);
+    else add("Empresa recém-aberta",4,8);}
+  else add("Tempo de empresa desconhecido",4,8);
+  if(String(l.endereco||"").trim().length>8)add("Endereço completo (dá para visitar)",7,7);else add("Endereço incompleto",2,7);
+  if(String(l.horario||"").trim())add("Horário de funcionamento conhecido",3,3);else add("Horário desconhecido",0,3);
+  if(l.auditoria){const faltam=[["gmn","sem Google Meu Negócio otimizado"],["whatsappBiz","sem WhatsApp comercial com catálogo"],["catalogo","sem catálogo/agendamento online"],["avaliacoes","poucas avaliações online"],["siteMobile","site lento ou ruim no celular"]].filter(([k])=>!l.auditoria[k]);
+   const p=Math.min(12,faltam.length*3);add("Auditoria: "+(faltam.length?faltam.length+" lacuna(s) de presença digital":"presença digital completa"),p,12);}
+ return {total:Math.min(100,total),itens};
+}
+const scoreCls=n=>n>=70?"hi":n>=45?"md":"lo";
+const scoreBadge=l=>{const s=scoreLead(l).total;return '<span class="score '+scoreCls(s)+'" title="Score de oportunidade">'+s+'</span>';};
+
+/* ============ helpers de abordagem ============ */
+function ofertaDesc(nome){const o=(S.config.ofertas||[]).find(x=>x.nome===nome);return o?o.desc:(OFERTAS[nome]||nome);}
+function doresAuto(l){
+  const d=[];
+  if(l.auditoria){const a=l.auditoria;
+    if(!a.site)d.push("vocês ainda não têm um site próprio");
+    else if(!a.siteMobile)d.push("o site de vocês abre mal no celular");
+    if(!a.instagram)d.push("o Instagram não está ativo para atrair cliente novo");
+    if(!a.gmn)d.push("vocês não aparecem bem no Google Maps");
+    if(!a.whatsappBiz)d.push("o WhatsApp ainda não é comercial, com catálogo e respostas rápidas");
+    if(!a.catalogo)d.push("não dá para pedir/agendar online");
+    if(!a.avaliacoes)d.push("há poucas avaliações online para gerar confiança");
+  }
+  if(!d.length){if(!l.site)d.push("vocês ainda não têm site próprio");else if(/facebook|instagram|linktr/i.test(l.site))d.push("vocês dependem só de rede social, sem site próprio");}
+  return d;
+}
+function aplicarVars(txt,l,ofertaNome){
+  const dor=doresAuto(l)[0]||(NICHOS[l.nicho]||NICHOS["Outro"]).dor;
+  return String(txt||"")
+    .replaceAll("{empresa}",l.empresa||"sua empresa")
+    .replaceAll("{contato}",l.contato||"")
+    .replaceAll("{nicho}",(l.nicho||"").toLowerCase())
+    .replaceAll("{cidade}",l.cidade||"sua cidade")
+    .replaceAll("{dor}",dor)
+    .replaceAll("{oferta}",ofertaDesc(ofertaNome||S.config.oferta))
+    .replaceAll("{nome}",S.config.nome||"")
+    .replaceAll("{assinatura}",S.config.assinatura||S.config.nome||"");
+}
+function moverEtapa(l,nova){
+  if(l.etapa===nova)return;
+  if(nova==="Perdido"){
+    const opcoes=["preço","sem retorno","já tem fornecedor","sem orçamento","outro"];
+    const r=prompt("Motivo da perda?\n1 preço · 2 sem retorno · 3 já tem fornecedor · 4 sem orçamento · 5 outro","2");
+    l.motivoPerda=opcoes[(parseInt(r)||2)-1]||"outro";
+  }
+  atividade(l,"Etapa: "+l.etapa+" → "+nova+(nova==="Perdido"&&l.motivoPerda?" (motivo: "+l.motivoPerda+")":""),"etapa");
+  l.etapa=nova;save();
+}
+function tarefasPendentes(){return S.tasks.filter(t=>!t.done);}
+function msgHoje(){return S.messages.filter(m=>m.data===hojeISO()).length;}
+/* ============ navegação ============ */
+let tabAtual="inicio";
+function irTab(t){tabAtual=t;$$("#tabBar button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t?"true":"false"));
+  $$("section.tab").forEach(s=>s.classList.toggle("on",s.id==="tab-"+t));render();window.scrollTo({top:0});}
+$("#tabBar").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)irTab(b.dataset.tab);});
+function render(){
+  $("#metaChip").textContent="Meta de hoje: "+msgHoje()+"/"+(S.config.meta||10);
+  const bl=$("#bdLeads");bl.hidden=!S.leads.length;bl.textContent=S.leads.length;
+  const atras=tarefasPendentes().filter(t=>t.data<=hojeISO()).length;
+  const bt=$("#bdTarefas");bt.hidden=!atras;bt.textContent=atras;
+  ({inicio:renderInicio,buscar:renderBuscar,leads:renderLeads,pipeline:renderPipeline,abordagens:renderAbordagens,tarefas:renderTarefas,mais:renderMais,config:renderConfig}[tabAtual]||renderInicio)();
+}
+/* ============ Início / dashboard ============ */
+function renderInicio(){
+  const el=$("#tab-inicio"),h=hojeISO(),semana=addDias(h,-6);
+  const msgs=S.messages,resp=msgs.filter(m=>m.status==="respondeu").length;
+  const contHoje=msgs.filter(m=>m.data===h).length,contSem=msgs.filter(m=>m.data>=semana).length;
+  const reun=S.leads.filter(l=>l.etapa==="Reunião").length,prop=S.leads.filter(l=>l.etapa==="Proposta").length;
+  const fech=S.leads.filter(l=>l.etapa==="Fechado").length;
+  const taxaResp=msgs.length?Math.round(resp/msgs.length*100):0;
+  const conv=S.leads.length?Math.round(fech/S.leads.length*100):0;
+  const meta=S.config.meta||10,pct=Math.min(100,Math.round(contHoje/meta*100));
+  const pend=tarefasPendentes().filter(t=>t.data<=h).sort((a,b)=>a.data<b.data?-1:1);
+  const vencendo=S.leads.filter(l=>l.proposta&&l.proposta.validade&&l.proposta.validade>=h&&l.proposta.validade<=addDias(h,3)&&l.etapa==="Proposta");
+  const maxFunil=Math.max(1,...ETAPAS.map(e=>S.leads.filter(l=>l.etapa===e).length));
+  const dias=[...Array(7)].map((_,i)=>addDias(h,i-6));
+  const porDia=dias.map(d=>msgs.filter(m=>m.data===d).length),maxDia=Math.max(1,...porDia);
+  const nomesDia=["dom","seg","ter","qua","qui","sex","sáb"];
+  if(!S.leads.length){
+    el.innerHTML=`<div class="card empty"><div class="big">Vamos encher esse pipeline, Mahi.</div>
+    <p>1. Busque empresas reais por nicho e cidade (ou por CNPJ).<br>2. O score mostra quem tem mais chance de fechar.<br>3. Gere a abordagem, envie no WhatsApp e siga a cadência.</p>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn pri" data-act="ir" data-tab="buscar">Buscar empresas agora</button>
+      <button class="btn" data-act="exemplos">Carregar 6 exemplos</button></div></div>`;
+    return;
+  }
+  el.innerHTML=`
+  <div class="grid kpis">
+    <div class="card kpi"><div class="n">${S.leads.length}</div><div class="l">Leads no pipeline</div><div class="s">${S.leads.filter(l=>l.etapa==="Novo").length} novos sem contato</div></div>
+    <div class="card kpi"><div class="n">${contHoje}</div><div class="l">Abordagens hoje</div><div class="s">${contSem} nos últimos 7 dias</div></div>
+    <div class="card kpi"><div class="n">${resp}</div><div class="l">Respostas</div><div class="s">Taxa de resposta: ${taxaResp}%</div></div>
+    <div class="card kpi"><div class="n">${fech}</div><div class="l">Fechados</div><div class="s">Conversão geral: ${conv}%</div></div>
+    <div class="card kpi"><div class="n">${reun}</div><div class="l">Em reunião</div><div class="s">Etapa atual</div></div>
+    <div class="card kpi"><div class="n">${prop}</div><div class="l">Propostas abertas</div><div class="s">${vencendo.length?vencendo.length+" vencendo em até 3 dias":"nenhuma vencendo"}</div></div>
+    <div class="card kpi"><div class="n">${pend.length}</div><div class="l">Follow-ups para hoje</div><div class="s">${pend.filter(t=>t.data<h).length} atrasados</div></div>
+    <div class="card kpi"><div class="n">R$ ${S.leads.filter(l=>!["Fechado","Perdido"].includes(l.etapa)).reduce((a,l)=>a+(+l.valor||0),0).toLocaleString("pt-BR")}</div><div class="l">Valor no pipeline</div><div class="s">Soma das oportunidades abertas</div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><div class="row"><strong class="grow">Meta diária de abordagens</strong><span class="mut">${contHoje} de ${meta} (${pct}%)</span></div>
+    <div class="bar" style="margin-top:9px" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+    ${contHoje>=meta?'<p class="small" style="color:var(--ok);font-weight:700;margin:8px 0 0">Meta batida hoje. Constância é o que fecha.</p>':'<p class="small mut" style="margin:8px 0 0">Faltam '+(meta-contHoje)+' abordagens. Pegue os leads de maior score em Leads.</p>'}</div>
+  ${vencendo.length?`<div class="alert info">Proposta vencendo: ${vencendo.map(l=>esc(l.empresa)+" ("+fmtData(l.proposta.validade)+")").join(", ")}. Faça o follow-up hoje.</div>`:""}
+  <div class="grid cols2" style="margin-top:12px">
+    <div class="card"><h3>Funil por etapa</h3><div class="funnel" style="margin-top:11px">
+      ${ETAPAS.map(e=>{const n=S.leads.filter(l=>l.etapa===e).length;return `<div class="fr"><span>${e}</span><span class="fb"><i style="width:${Math.round(n/maxFunil*100)}%"></i></span><strong>${n}</strong></div>`;}).join("")}
+    </div></div>
+    <div class="card"><h3>Abordagens — últimos 7 dias</h3><div class="chart">
+      ${dias.map((d,i)=>`<div class="col"><span class="cv">${porDia[i]||""}</span><div class="colb" style="height:${Math.max(3,porDia[i]/maxDia*72)}px"></div><span class="cl">${nomesDia[new Date(d+"T12:00:00").getDay()]}</span></div>`).join("")}
+    </div></div>
+  </div>
+  <h2 class="sec">Follow-ups de hoje e atrasados</h2>
+  ${pend.length?`<div class="grid">${pend.slice(0,8).map(t=>tarefaHTML(t)).join("")}</div>
+    <p style="margin-top:10px"><button class="btn" data-act="ir" data-tab="tarefas">Ver todas as tarefas</button></p>`
+    :'<div class="card empty"><div class="big">Nada pendente para hoje.</div>Use o tempo para buscar leads novos.</div>'}`;
+}
+function tarefaHTML(t){
+  const l=leadById(t.leadId),atrasada=t.data<hojeISO();
+  return `<div class="card task ${t.done?"done":""}">
+    <input type="checkbox" class="check" data-act-check="tarefa" data-id="${t.id}" ${t.done?"checked":""} aria-label="Concluir tarefa">
+    <div class="grow"><div class="tt"><strong>${esc(t.titulo)}</strong></div>
+    <div class="small mut">${l?esc(l.empresa)+" · ":""}${fmtData(t.data)} ${atrasada&&!t.done?'<span class="pill bad">atrasada</span>':t.data===hojeISO()&&!t.done?'<span class="pill warn">hoje</span>':""}</div></div>
+    <div class="row">${l?`<button class="btn sm" data-act="abrir-lead" data-id="${l.id}">Lead</button>
+    <button class="btn sm cy" data-act="abordar" data-id="${l.id}">Abordar</button>`:""}
+    <button class="btn sm" data-act="reagendar" data-id="${t.id}" data-dias="1">+1d</button>
+    <button class="btn sm" data-act="reagendar" data-id="${t.id}" data-dias="3">+3d</button>
+    <button class="btn sm" data-act="reagendar" data-id="${t.id}" data-dias="7">+7d</button></div></div>`;
+}
+/* ============ Buscar leads ============ */
+let buscaState={resultados:[],erro:"",carregando:false,nicho:"Farmácias",cidade:"",raio:5,csvPrevia:null,cnpjResultado:null};
+function renderBuscar(){
+  const el=$("#tab-buscar"),b=buscaState;
+  el.innerHTML=`
+  <h2 class="sec">Buscar empresas reais (OpenStreetMap)</h2>
+  <div class="card">
+    <div class="seg" id="nichoSeg" role="group" aria-label="Nicho">
+      ${Object.keys(NICHOS).filter(n=>n!=="Outro").map(n=>`<button data-nicho="${esc(n)}" aria-pressed="${b.nicho===n}">${esc(n)}</button>`).join("")}
+    </div>
+    <div class="formgrid" style="margin-top:13px">
+      <div><label class="f" for="bCidade">Cidade (com UF ajuda: ex. Guarulhos, SP)</label>
+      <input type="text" id="bCidade" value="${esc(b.cidade)}" placeholder="Ex.: São Paulo, SP" autocomplete="off"></div>
+      <div><label class="f" for="bRaio">Raio de busca</label>
+      <select id="bRaio">${[2,5,10,20].map(r=>`<option value="${r}" ${b.raio===r?"selected":""}>${r} km do centro</option>`).join("")}</select></div>
+    </div>
+    <div class="row" style="margin-top:13px">
+      <button class="btn pri grow" id="btnBuscarOSM" ${b.carregando?"disabled":""}>${b.carregando?"Buscando empresas… (pode levar até 30s)":"Buscar "+esc(b.nicho.toLowerCase())}</button>
+    </div>
+    <p class="small mut" style="margin:9px 0 0">Fonte gratuita e pública (OpenStreetMap). Nem toda empresa está cadastrada lá e nem todas têm telefone — o score ajuda a priorizar quem dá para abordar.</p>
+    ${b.erro?`<div class="alert err">${esc(b.erro)} <button class="btn sm" data-act="retry-osm">Tentar de novo</button></div>`:""}
+  </div>
+  <div id="osmResultados">${osmResultadosHTML()}</div>
+
+  <h2 class="sec">Buscar por CNPJ (BrasilAPI)</h2>
+  <div class="card"><div class="row">
+    <input type="text" id="bCnpj" class="grow" inputmode="numeric" placeholder="00.000.000/0001-00" aria-label="CNPJ">
+    <button class="btn pri" id="btnCnpj">Consultar</button></div>
+    <div id="cnpjResultado">${b.cnpjResultado?cnpjHTML(b.cnpjResultado):""}</div>
+  </div>
+
+  <h2 class="sec">Cadastro manual</h2>
+  <div class="card"><form id="formManual"><div class="formgrid">
+    <div><label class="f">Empresa *</label><input type="text" name="empresa" required></div>
+    <div><label class="f">Contato (nome)</label><input type="text" name="contato"></div>
+    <div><label class="f">Telefone / WhatsApp</label><input type="tel" name="telefone" placeholder="(11) 99999-9999"></div>
+    <div><label class="f">E-mail</label><input type="email" name="email"></div>
+    <div><label class="f">Nicho</label><select name="nicho">${Object.keys(NICHOS).map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
+    <div><label class="f">Cidade</label><input type="text" name="cidade"></div>
+    <div><label class="f">Site</label><input type="text" name="site" placeholder="https://…"></div>
+    <div><label class="f">Instagram</label><input type="text" name="instagram" placeholder="@empresa"></div>
+    <div class="full"><label class="f">Endereço</label><input type="text" name="endereco"></div>
+  </div><button class="btn pri" style="margin-top:13px" type="submit">Adicionar lead</button></form></div>
+
+  <h2 class="sec">Importar CSV</h2>
+  <div class="card">
+    <p class="small mut" style="margin-top:0">Colunas aceitas (separadas por vírgula ou ponto e vírgula): <strong>empresa, contato, telefone, email, nicho, cidade, site</strong>. A primeira linha deve ser o cabeçalho.</p>
+    <input type="file" id="csvFile" accept=".csv,text/csv" aria-label="Arquivo CSV">
+    <div id="csvPrevia">${b.csvPrevia?csvPreviaHTML():""}</div>
+  </div>`;
+  $("#nichoSeg").addEventListener("click",e=>{const btn=e.target.closest("button[data-nicho]");if(!btn)return;buscaState.nicho=btn.dataset.nicho;renderBuscar();});
+  $("#btnBuscarOSM").addEventListener("click",buscarOSM);
+  $("#bCidade").addEventListener("keydown",e=>{if(e.key==="Enter")buscarOSM();});
+  $("#btnCnpj").addEventListener("click",buscarCNPJ);
+  $("#formManual").addEventListener("submit",e=>{e.preventDefault();
+    const fd=new FormData(e.target),d=Object.fromEntries(fd.entries());d.fonte="Manual";
+    if(jaExiste(d)){toast("Esse lead já existe (mesma empresa/telefone).");return;}
+    S.leads.unshift(novoLead(d));save();toast("Lead adicionado: "+d.empresa);render();});
+  $("#csvFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+    f.text().then(txt=>{buscaState.csvPrevia=parseCSV(txt);renderBuscar();});});
+}
+function osmResultadosHTML(){
+  const r=buscaState.resultados;if(!r.length)return "";
+  const novos=r.filter(x=>!jaExiste(x)).length;
+  return `<div class="row" style="margin:14px 0 10px"><strong class="grow">${r.length} empresas encontradas · ${novos} novas</strong>
+    <button class="btn cy" data-act="add-todos-osm" ${novos?"":"disabled"}>Adicionar todas as novas</button></div>
+  <div class="grid">${r.map((x,i)=>{const existe=jaExiste(x);return `<div class="card lead-card">
+    <div class="grow"><h3>${esc(x.empresa)}</h3>
+    <div class="small mut">${esc([x.endereco,x.cidade].filter(Boolean).join(" · "))}</div>
+    <div class="small">${x.telefone?"Tel: "+esc(fmtTel(x.telefone)):'<span class="mut">sem telefone</span>'} · ${x.site?'<a href="'+esc(x.site)+'" target="_blank" rel="noopener">site</a>':'<span class="pill warn">sem site</span>'} ${x.horario?"· "+esc(x.horario):""}</div></div>
+    ${scoreBadge(x)}
+    <button class="btn sm ${existe?"":"pri"}" data-act="add-osm" data-i="${i}" ${existe?"disabled":""}>${existe?"Já está":"Adicionar"}</button>
+  </div>`;}).join("")}</div>`;
+}
+async function fetchTimeout(url,opts,ms){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||30000);
+  try{return await fetch(url,Object.assign({},opts,{signal:c.signal}));}finally{clearTimeout(t);}
+}
+async function buscarOSM(){
+  const cidade=($("#bCidade")||{}).value?.trim()||buscaState.cidade;
+  const raio=parseInt(($("#bRaio")||{}).value||buscaState.raio);
+  buscaState.cidade=cidade;buscaState.raio=raio;
+  if(!cidade){toast("Digite a cidade primeiro.");return;}
+  buscaState.carregando=true;buscaState.erro="";renderBuscar();
+  try{
+    const geo=await fetchTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q="+encodeURIComponent(cidade),{},15000);
+    const gj=await geo.json();
+    if(!gj.length)throw new Error("Cidade não encontrada. Tente “Cidade, UF”.");
+    const lat=gj[0].lat,lon=gj[0].lon,nomeCidade=(gj[0].display_name||cidade).split(",")[0];
+    const sels=NICHOS[buscaState.nicho].sel;
+    const partes=sels.map(s=>`node["${s}"](around:${raio*1000},${lat},${lon});way["${s}"](around:${raio*1000},${lat},${lon});`).join("");
+    const query=`[out:json][timeout:25];(${partes});out center 80;`;
+    let data=null,ultimoErro=null;
+    for(const ep of ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]){
+      try{
+        const r=await fetchTimeout(ep,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(query)},40000);
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        data=await r.json();break;
+      }catch(e){ultimoErro=e;}
+    }
+    if(!data)throw new Error("O servidor de busca (OpenStreetMap) está lento ou fora do ar agora. Tente de novo em instantes ou reduza o raio.");
+    const vistos=new Set(),res=[];
+    for(const e of (data.elements||[])){
+      const t=e.tags||{};if(!t.name)continue;
+      const tel=t.phone||t["contact:phone"]||t["contact:mobile"]||"";
+      const site=t.website||t["contact:website"]||"";
+      const end=[t["addr:street"],t["addr:housenumber"],t["addr:suburb"]].filter(Boolean).join(", ");
+      const item={empresa:t.name,telefone:tel,site:site,endereco:end,cidade:t["addr:city"]||nomeCidade,
+        horario:t.opening_hours||"",email:t.email||t["contact:email"]||"",nicho:buscaState.nicho,fonte:"OpenStreetMap"};
+      const k=dedupeKey(item);if(vistos.has(k))continue;vistos.add(k);res.push(item);
+    }
+    res.sort((a,b2)=>scoreLead(b2).total-scoreLead(a).total);
+    buscaState.resultados=res;
+    if(!res.length)buscaState.erro="Nenhuma empresa desse nicho encontrada no OpenStreetMap nessa área. Aumente o raio ou tente outra cidade.";
+  }catch(e){buscaState.erro=e.name==="AbortError"?"A busca demorou demais e foi cancelada. Tente de novo ou reduza o raio.":e.message;}
+  buscaState.carregando=false;renderBuscar();
+}
+function cnpjValido(c){
+  const d=c.replace(/\D/g,"");if(d.length!==14||/^(\d)\1+$/.test(d))return false;
+  const calc=n=>{let soma=0,peso=n-7;for(let i=0;i<n;i++){soma+=+d[i]*peso--;if(peso<2)peso=9;}const r=soma%11;return r<2?0:11-r;};
+  return calc(12)===+d[12]&&calc(13)===+d[13];
+}
+async function buscarCNPJ(){
+  const raw=$("#bCnpj").value,d=raw.replace(/\D/g,"");
+  if(!cnpjValido(d)){toast("CNPJ inválido — confira os 14 dígitos.");return;}
+  const box=$("#cnpjResultado");box.innerHTML='<p class="mut">Consultando a Receita via BrasilAPI…</p>';
+  try{
+    const r=await fetchTimeout("https://brasilapi.com.br/api/cnpj/v1/"+d,{},20000);
+    if(r.status===404)throw new Error("CNPJ não encontrado na base.");
+    if(!r.ok)throw new Error("BrasilAPI respondeu HTTP "+r.status+". Tente de novo.");
+    const j=await r.json();
+    buscaState.cnpjResultado={
+      empresa:(j.nome_fantasia||j.razao_social||"").trim(),razao:j.razao_social||"",cnpj:d,
+      telefone:j.ddd_telefone_1||"",email:j.email||"",cidade:j.municipio||"",uf:j.uf||"",
+      endereco:[j.logradouro,j.numero,j.bairro].filter(Boolean).join(", "),
+      cnae:j.cnae_fiscal_descricao||"",situacao:j.descricao_situacao_cadastral||"",
+      porte:j.porte||"",abertura:j.data_inicio_atividade||"",fonte:"BrasilAPI (CNPJ)",nicho:"Outro"};
+    box.innerHTML=cnpjHTML(buscaState.cnpjResultado);
+  }catch(e){box.innerHTML='<div class="alert err">'+esc(e.name==="AbortError"?"Consulta demorou demais. Tente de novo.":e.message)+'</div>';}
+}
+function cnpjHTML(x){
+  const existe=jaExiste(x);
+  return `<div class="card" style="margin-top:12px;background:#f6f9fc"><div class="lead-card">
+    <div class="grow"><h3>${esc(x.empresa)}</h3>
+    <div class="small mut">${esc(x.razao)} · CNPJ ${esc(x.cnpj.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,"$1.$2.$3/$4-$5"))}</div>
+    <div class="small">${esc(x.cnae)} · ${esc(x.cidade)}/${esc(x.uf)} · ${esc(x.endereco)}</div>
+    <div class="small">${x.telefone?"Tel: "+esc(fmtTel(x.telefone)):"sem telefone"} ${x.email?"· "+esc(x.email):""} · Situação: <strong>${esc(x.situacao)}</strong> · Porte: ${esc(x.porte)} · Aberta em ${fmtData(x.abertura)}</div></div>
+    ${scoreBadge(x)}
+    <button class="btn sm pri" data-act="add-cnpj" ${existe?"disabled":""}>${existe?"Já está":"Adicionar"}</button>
+  </div></div>`;
+}
+function parseCSV(txt){
+  const linhas=txt.split(/\r?\n/).filter(l=>l.trim());if(linhas.length<2)return{erro:"CSV sem linhas de dados.",itens:[]};
+  const sep=linhas[0].includes(";")?";":",";
+  const cab=linhas[0].split(sep).map(c=>normTxt(c).replace(/[^a-z]/g,""));
+  const idx=n=>cab.findIndex(c=>c===n||c.startsWith(n));
+  const map={empresa:Math.max(idx("empresa"),idx("nome")),contato:idx("contato"),telefone:Math.max(idx("telefone"),idx("whatsapp"),idx("celular")),email:idx("email"),nicho:idx("nicho"),cidade:idx("cidade"),site:idx("site")};
+  if(map.empresa<0)return{erro:"Não achei a coluna “empresa” (ou “nome”) no cabeçalho.",itens:[]};
+  const itens=[];
+  for(const linha of linhas.slice(1)){
+    const cols=linha.split(sep).map(c=>c.trim().replace(/^"|"$/g,""));
+    const item={fonte:"CSV"};for(const k in map)item[k]=map[k]>=0?(cols[map[k]]||""):"";
+    if(item.empresa){if(!NICHOS[item.nicho])item.nicho="Outro";itens.push(item);}
+  }
+  return{itens};
+}
+function csvPreviaHTML(){
+  const p=buscaState.csvPrevia;
+  if(p.erro)return `<div class="alert err">${esc(p.erro)}</div>`;
+  const novos=p.itens.filter(x=>!jaExiste(x)).length;
+  return `<p style="margin:12px 0 8px"><strong>${p.itens.length} linhas lidas · ${novos} novas</strong> (duplicadas são puladas)</p>
+  <div style="overflow-x:auto"><table><tr><th>Empresa</th><th>Telefone</th><th>Cidade</th><th>Nicho</th></tr>
+  ${p.itens.slice(0,10).map(x=>`<tr><td>${esc(x.empresa)}</td><td>${esc(fmtTel(x.telefone))}</td><td>${esc(x.cidade)}</td><td>${esc(x.nicho)}</td></tr>`).join("")}</table></div>
+  ${p.itens.length>10?'<p class="small mut">…e mais '+(p.itens.length-10)+' linhas.</p>':""}
+  <button class="btn pri" data-act="importar-csv" ${novos?"":"disabled"}>Importar ${novos} leads</button>`;
+}
+/* ============ Leads ============ */
+let leadFiltro={busca:"",etapa:"",nicho:"",scoreMin:0,site:"",tel:"",campanha:"",tag:"",ordem:"score",sel:new Set()};
+function leadsFiltrados(){
+  const f=leadFiltro;let arr=S.leads.filter(l=>{
+    if(f.busca&&!normTxt(l.empresa+" "+l.contato+" "+l.telefone+" "+l.cidade).includes(normTxt(f.busca)))return false;
+    if(f.etapa&&l.etapa!==f.etapa)return false;
+    if(f.nicho&&l.nicho!==f.nicho)return false;
+    if(f.campanha&&l.campanhaId!==f.campanha)return false;
+    if(f.tag&&!(l.tags||[]).some(t=>normTxt(t)===normTxt(f.tag)))return false;
+    if(scoreLead(l).total<f.scoreMin)return false;
+    if(f.site==="com"&&!l.site)return false;if(f.site==="sem"&&l.site)return false;
+    if(f.tel==="com"&&!l.telefone)return false;if(f.tel==="sem"&&l.telefone)return false;
+    return true;});
+  const ord={score:(a,b)=>scoreLead(b).total-scoreLead(a).total,nome:(a,b)=>a.empresa.localeCompare(b.empresa),
+    recentes:(a,b)=>b.criadoEm.localeCompare(a.criadoEm),valor:(a,b)=>(b.valor||0)-(a.valor||0),
+    followup:(a,b)=>(a.followup||"9999").localeCompare(b.followup||"9999")};
+  return arr.sort(ord[f.ordem]||ord.score);
+}
+function leadCardHTML(l,comCheck){
+  return `<div class="card lead-card">
+    ${comCheck?`<input type="checkbox" class="check" data-act-check="sel-lead" data-id="${l.id}" ${leadFiltro.sel.has(l.id)?"checked":""} aria-label="Selecionar ${esc(l.empresa)}">`:""}
+    <div class="grow"><h3>${esc(l.empresa)} ${l.exemplo?'<span class="pill ex">exemplo</span>':""} ${l.optout?'<span class="pill bad">não contatar</span>':""}</h3>
+    <div class="small mut">${esc(l.nicho)}${l.cidade?" · "+esc(l.cidade):""} · ${esc(l.fonte||"")}</div>
+    <div class="small">${l.telefone?esc(fmtTel(l.telefone)):'<span class="mut">sem telefone</span>'} ${l.site?'· <a href="'+esc(l.site)+'" target="_blank" rel="noopener">site</a>':'· <span class="pill warn">sem site</span>'}
+    ${l.valor?'· R$ '+(+l.valor).toLocaleString("pt-BR"):""} ${l.followup?'· follow-up '+fmtData(l.followup):""}</div>
+    <div class="row" style="margin-top:7px"><span class="pill">${esc(l.etapa)}</span>${(l.tags||[]).map(t=>'<span class="pill">'+esc(t)+"</span>").join("")}</div></div>
+    ${scoreBadge(l)}
+    <div class="row"><button class="btn sm cy" data-act="abordar" data-id="${l.id}">Abordar</button>
+    <button class="btn sm" data-act="abrir-lead" data-id="${l.id}">Detalhes</button></div>
+  </div>`;
+}
+function renderLeads(){
+  const el=$("#tab-leads"),f=leadFiltro,arr=leadsFiltrados();
+  const tags=[...new Set(S.leads.flatMap(l=>l.tags||[]))];
+  el.innerHTML=`
+  <div class="row"><h2 class="sec grow" style="margin:2px 0">Leads (${arr.length} de ${S.leads.length})</h2>
+    <button class="btn sm" data-act="exportar-csv">Exportar CSV</button>
+    ${S.leads.some(l=>l.exemplo)?'<button class="btn sm danger" data-act="remover-exemplos">Remover exemplos</button>':""}</div>
+  <div class="card" style="margin:10px 0"><div class="formgrid">
+    <div><label class="f">Buscar</label><input type="text" id="fBusca" value="${esc(f.busca)}" placeholder="empresa, contato, telefone, cidade"></div>
+    <div><label class="f">Ordenar por</label><select id="fOrdem">
+      ${[["score","Maior score"],["nome","Nome (A-Z)"],["recentes","Mais recentes"],["valor","Maior valor"],["followup","Follow-up mais próximo"]].map(([v,t])=>`<option value="${v}" ${f.ordem===v?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div><label class="f">Etapa</label><select id="fEtapa"><option value="">Todas</option>${ETAPAS.map(e=>`<option ${f.etapa===e?"selected":""}>${e}</option>`).join("")}</select></div>
+    <div><label class="f">Nicho</label><select id="fNicho"><option value="">Todos</option>${Object.keys(NICHOS).map(n=>`<option ${f.nicho===n?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+    <div><label class="f">Campanha</label><select id="fCampanha"><option value="">Todas</option>${S.campaigns.map(c=>`<option value="${c.id}" ${f.campanha===c.id?"selected":""}>${esc(c.nome)}</option>`).join("")}</select></div>
+    <div><label class="f">Tag</label><select id="fTag"><option value="">Todas</option>${tags.map(t=>`<option ${f.tag===t?"selected":""}>${esc(t)}</option>`).join("")}</select></div>
+    <div><label class="f">Score mínimo: <span id="fScoreVal">${f.scoreMin}</span></label><input type="range" id="fScore" min="0" max="90" step="10" value="${f.scoreMin}" style="width:100%;min-height:44px"></div>
+    <div class="row" style="align-items:flex-end">
+      <div class="grow"><label class="f">Site</label><select id="fSite"><option value="">Tanto faz</option><option value="sem" ${f.site==="sem"?"selected":""}>Sem site</option><option value="com" ${f.site==="com"?"selected":""}>Com site</option></select></div>
+      <div class="grow"><label class="f">Telefone</label><select id="fTel"><option value="">Tanto faz</option><option value="com" ${f.tel==="com"?"selected":""}>Com telefone</option><option value="sem" ${f.tel==="sem"?"selected":""}>Sem telefone</option></select></div>
+    </div>
+  </div></div>
+  ${f.sel.size?`<div class="card row" style="margin-bottom:10px"><strong class="grow">${f.sel.size} selecionado(s)</strong>
+    <select id="loteEtapa" style="width:auto">${ETAPAS.map(e=>`<option>${e}</option>`).join("")}</select>
+    <button class="btn sm pri" data-act="lote-etapa">Mudar etapa</button>
+    <button class="btn sm danger" data-act="lote-excluir">Excluir</button>
+    <button class="btn sm" data-act="lote-limpar">Limpar seleção</button></div>`:""}
+  ${arr.length?`<div class="grid">${arr.map(l=>leadCardHTML(l,true)).join("")}</div>`
+    :`<div class="card empty"><div class="big">${S.leads.length?"Nenhum lead com esses filtros.":"Nenhum lead ainda."}</div>
+      ${S.leads.length?"Afrouxe os filtros acima.":'Comece buscando empresas reais na aba Buscar.'}
+      <div style="margin-top:12px"><button class="btn pri" data-act="ir" data-tab="buscar">Ir para Buscar</button></div></div>`}`;
+  const liga=(id,fn,ev)=>{const n=$(id);if(n)n.addEventListener(ev||"change",fn);};
+  liga("#fBusca",e=>{f.busca=e.target.value;renderLeads();const n=$("#fBusca");n.focus();n.setSelectionRange(n.value.length,n.value.length);},"input");
+  liga("#fOrdem",e=>{f.ordem=e.target.value;renderLeads();});
+  liga("#fEtapa",e=>{f.etapa=e.target.value;renderLeads();});
+  liga("#fNicho",e=>{f.nicho=e.target.value;renderLeads();});
+  liga("#fCampanha",e=>{f.campanha=e.target.value;renderLeads();});
+  liga("#fTag",e=>{f.tag=e.target.value;renderLeads();});
+  liga("#fSite",e=>{f.site=e.target.value;renderLeads();});
+  liga("#fTel",e=>{f.tel=e.target.value;renderLeads();});
+  liga("#fScore",e=>{f.scoreMin=+e.target.value;$("#fScoreVal").textContent=f.scoreMin;},"input");
+  liga("#fScore",()=>renderLeads(),"change");
+}
+/* ============ Pipeline ============ */
+function renderPipeline(){
+  const el=$("#tab-pipeline");
+  if(!S.leads.length){el.innerHTML=`<div class="card empty"><div class="big">Pipeline vazio.</div>Busque empresas e elas aparecem aqui por etapa.<div style="margin-top:12px"><button class="btn pri" data-act="ir" data-tab="buscar">Buscar empresas</button></div></div>`;return;}
+  el.innerHTML=`<h2 class="sec">Pipeline</h2><p class="small mut" style="margin-top:-4px">Arraste os cards no computador ou use as setas no celular. Mover registra na timeline do lead.</p>
+  <div class="kanban">${ETAPAS.map((e,i)=>{
+    const arr=S.leads.filter(l=>l.etapa===e).sort((a,b)=>scoreLead(b).total-scoreLead(a).total);
+    const soma=arr.reduce((a,l)=>a+(+l.valor||0),0);
+    return `<div class="kcol" data-etapa="${esc(e)}"><h3>${esc(e)} <span>${arr.length}${soma?" · R$ "+soma.toLocaleString("pt-BR"):""}</span></h3>
+    ${arr.map(l=>`<div class="kcard" draggable="true" data-id="${l.id}">
+      <h4>${esc(l.empresa)} ${l.optout?'<span class="pill bad">não contatar</span>':""}</h4>
+      <div class="small mut">${esc(l.nicho)}${l.cidade?" · "+esc(l.cidade):""}</div>
+      <div class="row" style="margin-top:5px">${scoreBadge(l)}<span class="small mut">${l.telefone?esc(fmtTel(l.telefone)):"sem telefone"}</span></div>
+      <div class="acts">
+        <button class="btn sm" data-act="mover" data-id="${l.id}" data-dir="-1" ${i===0?"disabled":""} aria-label="Etapa anterior">◀</button>
+        <button class="btn sm cy" data-act="abordar" data-id="${l.id}">Abordar</button>
+        <button class="btn sm" data-act="abrir-lead" data-id="${l.id}">Abrir</button>
+        <button class="btn sm" data-act="mover" data-id="${l.id}" data-dir="1" ${i===ETAPAS.length-1?"disabled":""} aria-label="Próxima etapa">▶</button>
+      </div></div>`).join("")||'<p class="small mut" style="padding:4px">Vazio</p>'}
+    </div>`;}).join("")}</div>`;
+  let dragId=null;
+  $$(".kcard").forEach(c=>{
+    c.addEventListener("dragstart",()=>{dragId=c.dataset.id;});
+  });
+  $$(".kcol").forEach(col=>{
+    col.addEventListener("dragover",e=>{e.preventDefault();col.classList.add("over");});
+    col.addEventListener("dragleave",()=>col.classList.remove("over"));
+    col.addEventListener("drop",e=>{e.preventDefault();col.classList.remove("over");
+      const l=leadById(dragId);if(l){moverEtapa(l,col.dataset.etapa);render();toast(l.empresa+" → "+col.dataset.etapa);}});
+  });
+}
+/* ============ Detalhe do lead (drawer) ============ */
+let drawerId=null;
+const AUDIT_ITENS=[["site","Tem site próprio"],["siteMobile","Site rápido e bom no celular"],["instagram","Instagram ativo"],["gmn","Google Meu Negócio / Maps bem feito"],["whatsappBiz","WhatsApp comercial (catálogo/respostas)"],["catalogo","Catálogo ou agendamento online"],["avaliacoes","Boas avaliações online"]];
+function abrirLead(id){drawerId=id;renderDrawer();$("#drawerBg").classList.add("on");$("#drawer").classList.add("on");}
+function fecharDrawer(){drawerId=null;$("#drawerBg").classList.remove("on");$("#drawer").classList.remove("on");}
+$("#drawerBg").addEventListener("click",fecharDrawer);
+function valTel(t){const d=String(t||"").replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");return !t||d.length===10||d.length===11;}
+function valEmail(e){return !e||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
+function renderDrawer(){
+  const l=leadById(drawerId);if(!l){fecharDrawer();return;}
+  const sc=scoreLead(l),q=encodeURIComponent(l.empresa+" "+(l.cidade||""));
+  const wa=waNum(l.telefone);
+  const aud=l.auditoria||{};
+  $("#drawer").innerHTML=`
+  <div class="row"><h2 class="grow" style="font-size:20px;overflow-wrap:anywhere">${esc(l.empresa)}</h2>${scoreBadge(l)}
+    <button class="btn sm" data-act="fechar-drawer" aria-label="Fechar">✕</button></div>
+  <div class="row" style="margin:8px 0"><span class="pill">${esc(l.etapa)}</span><span class="pill">${esc(l.fonte||"")}</span>
+    ${l.exemplo?'<span class="pill ex">exemplo</span>':""}${l.optout?'<span class="pill bad">não contatar</span>':""}
+    ${l.motivoPerda?'<span class="pill bad">perda: '+esc(l.motivoPerda)+"</span>":""}</div>
+  <div class="row">
+    <button class="btn cy grow" data-act="abordar" data-id="${l.id}">Gerar abordagem</button>
+    ${wa?`<a class="btn wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}
+    ${l.telefone?`<a class="btn" href="tel:+${wa||l.telefone.replace(/\D/g,"")}">Ligar</a>`:""}
+  </div>
+  <h3 style="margin:18px 0 8px">Pesquisar a empresa</h3>
+  <div class="row">
+    <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">Google</a>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}">Maps</a>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Rota até lá</a>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(l.empresa)}">Instagram</a>
+    ${l.site?`<a class="btn sm" target="_blank" rel="noopener" href="${esc(l.site.startsWith("http")?l.site:"https://"+l.site)}">Site</a>`:""}
+  </div>
+  <h3 style="margin:18px 0 8px">Dados</h3>
+  <form id="formLead"><div class="formgrid">
+    <div class="full"><label class="f">Empresa</label><input type="text" name="empresa" value="${esc(l.empresa)}"></div>
+    <div><label class="f">Contato</label><input type="text" name="contato" value="${esc(l.contato)}"></div>
+    <div><label class="f">Telefone / WhatsApp</label><input type="tel" name="telefone" value="${esc(l.telefone)}">
+      ${valTel(l.telefone)?"":'<div class="small" style="color:var(--warn);font-weight:700">Formato estranho — confira DDD + número.</div>'}</div>
+    <div><label class="f">E-mail</label><input type="email" name="email" value="${esc(l.email)}">
+      ${valEmail(l.email)?"":'<div class="small" style="color:var(--warn);font-weight:700">E-mail parece inválido.</div>'}</div>
+    <div><label class="f">Site</label><input type="text" name="site" value="${esc(l.site)}"></div>
+    <div><label class="f">Instagram</label><input type="text" name="instagram" value="${esc(l.instagram)}"></div>
+    <div><label class="f">Nicho</label><select name="nicho">${Object.keys(NICHOS).map(n=>`<option ${l.nicho===n?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+    <div><label class="f">Cidade</label><input type="text" name="cidade" value="${esc(l.cidade)}"></div>
+    <div><label class="f">UF</label><input type="text" name="uf" value="${esc(l.uf)}" maxlength="2"></div>
+    <div class="full"><label class="f">Endereço</label><input type="text" name="endereco" value="${esc(l.endereco)}"></div>
+    <div><label class="f">Etapa</label><select name="etapa">${ETAPAS.map(e=>`<option ${l.etapa===e?"selected":""}>${e}</option>`).join("")}</select></div>
+    <div><label class="f">Valor estimado (R$)</label><input type="number" name="valor" min="0" step="10" value="${+l.valor||0}"></div>
+    <div><label class="f">Próximo follow-up</label><input type="date" name="followup" value="${esc(l.followup||"")}"></div>
+    <div><label class="f">Campanha</label><select name="campanhaId"><option value="">Nenhuma</option>${S.campaigns.map(c=>`<option value="${c.id}" ${l.campanhaId===c.id?"selected":""}>${esc(c.nome)}</option>`).join("")}</select></div>
+    <div class="full"><label class="f">Tags (separadas por vírgula)</label><input type="text" name="tags" value="${esc((l.tags||[]).join(", "))}"></div>
+    <div class="full"><label class="f">Notas</label><textarea name="notas">${esc(l.notas)}</textarea></div>
+  </div>
+  ${l.cnpj?`<p class="small mut">CNPJ ${esc(l.cnpj)} · ${esc(l.cnae)} · Situação: ${esc(l.situacao)} · Porte: ${esc(l.porte)} · Aberta em ${fmtData(l.abertura)}</p>`:""}
+  ${l.horario?`<p class="small mut">Horário (OSM): ${esc(l.horario)}</p>`:""}
+  <div class="row" style="margin-top:10px"><button class="btn pri" type="submit">Salvar dados</button>
+  <button class="btn ${l.optout?"":"danger"}" type="button" data-act="optout" data-id="${l.id}">${l.optout?"Reativar contato":"Marcar: não contatar"}</button>
+  <button class="btn danger" type="button" data-act="excluir-lead" data-id="${l.id}">Excluir lead</button></div></form>
+
+  <h3 style="margin:20px 0 8px">Auditoria de presença digital</h3>
+  <p class="small mut" style="margin-top:0">Marque o que a empresa <strong>já tem</strong>. O que falta vira argumento automático na abordagem e alimenta o score.</p>
+  <div class="audit">${AUDIT_ITENS.map(([k,t])=>`<label><input type="checkbox" class="check" data-audit="${k}" ${aud[k]?"checked":""}> ${t}</label>`).join("")}</div>
+  ${doresAuto(l).length?`<div class="alert info" style="margin-bottom:0">Argumentos gerados: “vi que ${esc(doresAuto(l).join("; "))}”.</div>`:""}
+
+  <h3 style="margin:20px 0 8px">Score de oportunidade: ${sc.total}/100</h3>
+  <table>${sc.itens.map(i=>`<tr><td>${esc(i.label)}</td><td style="text-align:right;white-space:nowrap"><strong>+${i.pontos}</strong> <span class="mut">/ ${i.max}</span></td></tr>`).join("")}</table>
+
+  <h3 style="margin:20px 0 8px">Qualificação / roteiro de reunião</h3>
+  <form id="formQualif"><div class="formgrid">
+    ${[["dor","Qual é a maior dor hoje?"],["processo","Como funciona o processo atual?"],["decisor","Quem decide a compra?"],["prazo","Prazo / urgência"],["orcamento","Orçamento / faixa de investimento"]].map(([k,t])=>
+      `<div class="full"><label class="f">${t}</label><input type="text" name="${k}" value="${esc((l.qualif||{})[k]||"")}"></div>`).join("")}
+  </div><button class="btn" style="margin-top:10px" type="submit">Salvar qualificação</button></form>
+  <div class="row" style="margin-top:14px;align-items:flex-end">
+    <div class="grow"><label class="f">Data e hora da reunião</label><input type="datetime-local" id="reuniaoQuando" style="width:100%;min-height:44px;padding:9px 12px;border:1px solid #c4d0de;border-radius:10px"></div>
+    <button class="btn sm" data-act="reuniao-gcal" data-id="${l.id}">Google Agenda</button>
+    <button class="btn sm" data-act="reuniao-ics" data-id="${l.id}">Baixar .ics</button>
+  </div>
+
+  <h3 style="margin:20px 0 8px">Timeline</h3>
+  <div class="row"><input type="text" id="novaNota" class="grow" placeholder="Adicionar nota…">
+    <button class="btn" data-act="add-nota" data-id="${l.id}">Adicionar</button></div>
+  <div class="timeline">${[...l.timeline].reverse().map(ev=>`<div class="ev"><div class="small mut">${fmtData(ev.data)}</div><div>${esc(ev.texto)}</div></div>`).join("")}</div>
+  <div style="height:30px"></div>`;
+  $("#formLead").addEventListener("submit",e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.target).entries());
+    const etapaNova=d.etapa;delete d.etapa;
+    d.valor=+d.valor||0;d.tags=d.tags.split(",").map(t=>t.trim()).filter(Boolean);
+    Object.assign(l,d);if(etapaNova!==l.etapa)moverEtapa(l,etapaNova);
+    save();render();renderDrawer();toast("Lead salvo.");});
+  $("#formQualif").addEventListener("submit",e=>{e.preventDefault();
+    l.qualif=Object.fromEntries(new FormData(e.target).entries());save();toast("Qualificação salva.");});
+  $$("#drawer [data-audit]").forEach(cb=>cb.addEventListener("change",()=>{
+    l.auditoria=l.auditoria||{};l.auditoria[cb.dataset.audit]=cb.checked;save();renderDrawer();}));
+}
+/* ============ Abordagens ============ */
+const TEMPLATES={
+"WhatsApp":{
+ "Primeiro contato":[
+  "Olá! Tudo bem? Sou {nome}, da {assinatura_empresa}. Trabalho com sites, sistemas e automações para empresas de {nicho} aqui de {cidade}.\n\nDei uma olhada na {empresa} e notei que {dor}. Isso costuma custar cliente todo mês sem a gente perceber.\n\nPosso te mostrar em 2 minutos como resolveria com {oferta}, com valor fechado e sem mensalidade escondida. Posso mandar um resumo curto por aqui?",
+  "Oi! Aqui é {nome} ({assinatura_empresa}). Ajudo empresas de {nicho} em {cidade} a vender mais pelo celular.\n\nVi a {empresa} e percebi que {dor}. Preparei uma ideia simples: {oferta}.\n\nQuer que eu te mande como ficaria, com preço e prazo, sem compromisso?"],
+ "Follow-up":[
+  "Oi! Passando só pra retomar: te falei sobre {oferta} para a {empresa}. Faz sentido eu te mandar o resumo com valor e prazo? Leva 1 minuto pra ler.",
+  "Olá! Imagino a correria aí. Resumindo: {dor} — e eu resolvo isso com {oferta}. Se quiser, mando os detalhes por aqui mesmo. Posso?"],
+ "Reativação":[
+  "Oi! Faz um tempo que conversamos sobre a {empresa}. Desde então ajudei outras empresas de {nicho} em {cidade} com {oferta} e lembrei de vocês.\n\nQuer que eu atualize a proposta com as condições de agora?",
+  "Olá! Retomando nosso contato: a situação de {dor} continua? Se sim, tenho uma condição melhor este mês para {oferta}. Posso te passar?"],
+ "Proposta":[
+  "Conforme combinamos, segue a proposta para a {empresa}: {oferta}.\n\nValor fechado, prazo combinado e suporte direto comigo. Te mando o documento completo agora — qualquer dúvida, me chama por aqui."]},
+"E-mail":{
+ "Primeiro contato":[
+  "Assunto: {empresa} — uma ideia rápida para vender mais em {cidade}\n\nOlá, equipe da {empresa}!\n\nSou {nome}, da {assinatura_empresa}. Trabalho com sites, sistemas e automações com IA para empresas de {nicho}.\n\nAnalisando a presença online de vocês, notei que {dor}. Na prática, isso significa cliente procurando e fechando com o concorrente.\n\nMinha proposta é simples: {oferta}, com valor fechado, prazo claro e suporte direto.\n\nPosso enviar um resumo de 1 página com escopo, preço e prazo? Sem compromisso.\n\n{assinatura}",
+  "Assunto: Como a {empresa} pode aparecer melhor no Google\n\nOlá!\n\nMeu nome é {nome} ({assinatura_empresa}) e ajudo empresas de {nicho} em {cidade} a captar clientes pelo celular.\n\nVi que {dor}. Com {oferta}, vocês passam a ser encontrados com facilidade e o cliente cai direto no WhatsApp de vocês.\n\nSe fizer sentido, respondo este e-mail com a proposta enxuta. Topam?\n\n{assinatura}"],
+ "Follow-up":[
+  "Assunto: Retomando — proposta para a {empresa}\n\nOlá! Retomo meu e-mail anterior sobre {oferta} para a {empresa}.\n\nSe o momento não for agora, sem problema: me diga um mês melhor que eu retorno. Se for, envio escopo, valor e prazo ainda hoje.\n\n{assinatura}"],
+ "Reativação":[
+  "Assunto: Novidade para a {empresa}\n\nOlá! Conversamos há um tempo sobre a presença digital da {empresa}. Desde então, {oferta} ficou mais rápido de implantar e com condição melhor.\n\nQuer que eu atualize a proposta?\n\n{assinatura}"],
+ "Proposta":[
+  "Assunto: Proposta — {empresa}\n\nOlá! Conforme conversamos, segue a proposta de {oferta} para a {empresa}, com valor, prazo e condições no corpo do e-mail/documento anexo.\n\nFico à disposição para ajustar o escopo ao orçamento de vocês.\n\n{assinatura}"]},
+"Instagram":{
+ "Primeiro contato":[
+  "Oi! Sou {nome}, trabalho com sites e automações para empresas de {nicho} em {cidade}. Vi o perfil da {empresa} e notei que {dor}. Posso te mandar uma ideia rápida de como resolver com {oferta}? Sem compromisso 🙂",
+  "Olá, equipe {empresa}! Ajudo empresas de {nicho} a transformar seguidor em cliente no WhatsApp. Notei que {dor}. Quer que eu mostre como ficaria com {oferta}?"],
+ "Follow-up":[
+  "Oi! Só retomando minha mensagem anterior sobre a {empresa}. Posso te mandar o resumo com valor e prazo por aqui mesmo?"],
+ "Reativação":[
+  "Oi! Faz tempo que falei com vocês. Vi que a {empresa} continua firme em {cidade} — quer que eu atualize aquela ideia de {oferta} com as condições atuais?"],
+ "Proposta":[
+  "Como combinamos, te mando a proposta de {oferta} para a {empresa} com valor e prazo. Qualquer dúvida me chama aqui!"]},
+"LinkedIn":{
+ "Primeiro contato":[
+  "Olá! Sou {nome}, da {assinatura_empresa}. Trabalho com sites, sistemas e automações com IA para empresas de {nicho} em {cidade}.\n\nNotei que na {empresa} {dor}. Tenho ajudado empresas do segmento com {oferta}, com valor fechado e implantação rápida.\n\nFaz sentido uma conversa de 15 minutos esta semana?",
+  "Olá! Acompanho empresas de {nicho} em {cidade} e vi a {empresa}. Um ponto que costuma travar o crescimento é que {dor}.\n\nSe quiser, compartilho como resolvemos isso com {oferta} em casos parecidos."] ,
+ "Follow-up":[
+  "Olá! Retomando meu contato sobre {oferta} para a {empresa}. Se preferir, envio um resumo de 1 página por aqui."],
+ "Reativação":[
+  "Olá! Retomando nosso contato de um tempo atrás. As condições para {oferta} melhoraram — quer que eu atualize a proposta para a {empresa}?"],
+ "Proposta":[
+  "Conforme conversamos, segue a proposta de {oferta} para a {empresa}. Fico à disposição para uma chamada rápida de alinhamento."]}
+};
+let abState={leadId:"",canal:"WhatsApp",objetivo:"Primeiro contato",oferta:"",variacao:0,texto:"",roiTexto:""};
+function gerarTexto(){
+  const l=leadById(abState.leadId);if(!l)return "";
+  const lista=(TEMPLATES[abState.canal]||{})[abState.objetivo]||[""];
+  const tpl=lista[abState.variacao%lista.length];
+  return aplicarVars(tpl,l,abState.oferta||S.config.oferta)
+    .replaceAll("{assinatura_empresa}",S.config.empresa||"VSS Cap");
+}
+function renderAbordagens(){
+  const el=$("#tab-abordagens");
+  if(!abState.oferta)abState.oferta=S.config.oferta;
+  if(!leadById(abState.leadId)&&S.leads.length)
+    abState.leadId=[...S.leads].sort((a,b)=>scoreLead(b).total-scoreLead(a).total)[0].id;
+  const l=leadById(abState.leadId);
+  if(l&&!abState.texto)abState.texto=gerarTexto();
+  const wa=l?waNum(l.telefone):"";
+  const hist=[...S.messages].reverse();
+  el.innerHTML=`
+  <h2 class="sec">Gerador de abordagem</h2>
+  ${!S.leads.length?`<div class="card empty"><div class="big">Nenhum lead para abordar ainda.</div>Busque empresas primeiro.<div style="margin-top:12px"><button class="btn pri" data-act="ir" data-tab="buscar">Buscar empresas</button></div></div>`:`
+  <div class="card"><div class="formgrid">
+    <div><label class="f">Lead</label><select id="abLead">${[...S.leads].sort((a,b)=>scoreLead(b).total-scoreLead(a).total).map(x=>`<option value="${x.id}" ${x.id===abState.leadId?"selected":""}>${esc(x.empresa)} · score ${scoreLead(x).total} · ${esc(x.etapa)}</option>`).join("")}</select></div>
+    <div><label class="f">Oferta</label><select id="abOferta">${S.config.ofertas.map(o=>`<option ${o.nome===abState.oferta?"selected":""}>${esc(o.nome)}</option>`).join("")}</select></div>
+    <div><label class="f">Canal</label><div class="seg" id="abCanal">${Object.keys(TEMPLATES).map(c=>`<button data-v="${c}" aria-pressed="${abState.canal===c}">${c}</button>`).join("")}</div></div>
+    <div><label class="f">Objetivo</label><div class="seg" id="abObjetivo">${["Primeiro contato","Follow-up","Reativação","Proposta"].map(o=>`<button data-v="${o}" aria-pressed="${abState.objetivo===o}">${o}</button>`).join("")}</div></div>
+  </div>
+  ${l&&l.optout?'<div class="alert err">Este lead pediu para não ser contatado (opt-out). Respeite — escolha outro lead.</div>':""}
+  ${l&&doresAuto(l).length?`<p class="small mut" style="margin:12px 0 0">Dor usada na mensagem: “${esc(doresAuto(l)[0])}”${l.auditoria?" (da auditoria)":""}.</p>`:""}
+  <label class="f" style="margin-top:12px">Mensagem (editável)</label>
+  <textarea id="abTexto" style="min-height:190px">${esc(abState.texto)}</textarea>
+  <div class="row" style="margin-top:11px">
+    <button class="btn" data-act="ab-variacao">Outra variação</button>
+    <button class="btn" data-act="ab-regenerar">Regenerar</button>
+    <button class="btn pri" data-act="ab-copiar">Copiar</button>
+    ${wa?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(abState.texto)}">Abrir no WhatsApp</a>`:'<span class="small mut">sem telefone válido p/ WhatsApp</span>'}
+    ${l&&l.email?`<a class="btn" href="mailto:${esc(l.email)}?subject=${encodeURIComponent("Proposta para "+l.empresa)}&body=${encodeURIComponent(abState.texto)}">Abrir e-mail</a>`:""}
+    <button class="btn cy" data-act="ab-registrar" ${l&&l.optout?"disabled":""}>Registrar envio</button>
+  </div>
+  <p class="small mut" style="margin:9px 0 0">“Registrar envio” salva no histórico, move Novo → Contatado e agenda follow-ups automáticos em D+2, D+5 e D+10 (cancelados se marcar resposta).</p>
+  </div>
+
+  <h2 class="sec">Respostas rápidas e objeções</h2>
+  <div class="grid cols2">${S.respostas.map((r,i)=>`<div class="card">
+    <div class="row"><strong class="grow">${esc(r.titulo)}</strong>
+    <button class="btn sm pri" data-act="copiar-resposta" data-i="${i}">Copiar</button></div>
+    <p class="small mut" style="white-space:pre-wrap;margin:8px 0 0">${esc(l?aplicarVars(r.texto,l,abState.oferta).replaceAll("{assinatura_empresa}",S.config.empresa||""):r.texto)}</p></div>`).join("")}</div>
+  <p class="small mut">Editar as respostas: aba Mais → Respostas.</p>
+
+  <h2 class="sec">Proposta rápida</h2>
+  <div class="card"><div class="formgrid">
+    <div><label class="f">Oferta</label><select id="prOferta">${S.config.ofertas.map(o=>`<option ${o.nome===abState.oferta?"selected":""}>${esc(o.nome)}</option>`).join("")}</select></div>
+    <div><label class="f">Valor (R$)</label><input type="number" id="prValor" min="0" step="10" value="${(S.config.ofertas.find(o=>o.nome===abState.oferta)||{}).preco||0}"></div>
+    <div><label class="f">Prazo</label><input type="text" id="prPrazo" value="${esc((S.config.ofertas.find(o=>o.nome===abState.oferta)||{}).prazo||"")}"></div>
+    <div><label class="f">Validade (dias)</label><input type="number" id="prValidade" min="1" value="7"></div>
+    <div class="full"><label class="f">Condições</label><input type="text" id="prCondicoes" value="50% na entrada e 50% na entrega. Sem mensalidade escondida. Suporte direto comigo."></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" data-act="pr-gerar">Gerar texto da proposta</button>
+    <button class="btn" data-act="pr-imprimir">Versão imprimível</button>
+    <button class="btn cy" data-act="pr-registrar">Registrar proposta enviada</button>
+  </div>
+  <div id="prTextoBox"></div></div>
+
+  <h2 class="sec">Calculadora de retorno (ROI)</h2>
+  <div class="card"><div class="formgrid">
+    <div><label class="f">Horas economizadas por mês</label><input type="number" id="roiHoras" min="0" value="10"></div>
+    <div><label class="f">Custo da hora da equipe (R$)</label><input type="number" id="roiCusto" min="0" value="30"></div>
+    <div><label class="f">Ticket médio (R$)</label><input type="number" id="roiTicket" min="0" value="120"></div>
+    <div><label class="f">Clientes extras por mês (estimativa)</label><input type="number" id="roiClientes" min="0" value="8"></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" data-act="roi-calcular">Calcular</button>
+  <span id="roiResultado" class="grow">${esc(abState.roiTexto)}</span></div>
+  <p class="small mut" style="margin:8px 0 0">O resultado pode ser inserido na mensagem/proposta com um clique depois de calcular.</p></div>`}
+
+  <h2 class="sec">Histórico de abordagens (${hist.length})</h2>
+  ${hist.length?`<div class="grid">${hist.slice(0,40).map(m=>{const ml=leadById(m.leadId);return `<div class="card">
+    <div class="row"><strong class="grow">${esc(ml?ml.empresa:"(lead excluído)")}</strong>
+    <span class="pill">${esc(m.canal)}</span><span class="pill">${esc(m.objetivo)}</span>
+    <span class="pill ${m.status==="respondeu"?"ok":m.status==="sem resposta"?"bad":"warn"}">${esc(m.status)}</span></div>
+    <div class="small mut">${fmtData(m.data)}${m.hora?" às "+esc(m.hora):""} · oferta: ${esc(m.oferta||"—")}</div>
+    <p class="small" style="white-space:pre-wrap;margin:8px 0">${esc(m.texto.slice(0,400))}${m.texto.length>400?"…":""}</p>
+    <div class="row">
+      ${m.status!=="respondeu"?`<button class="btn sm pri" data-act="msg-respondeu" data-id="${m.id}">Marcou resposta</button>`:""}
+      ${m.status==="enviada"?`<button class="btn sm" data-act="msg-sem-resposta" data-id="${m.id}">Sem resposta</button>`:""}
+      <button class="btn sm" data-act="copiar-texto" data-id="${m.id}">Copiar texto</button>
+      ${ml?`<button class="btn sm" data-act="abrir-lead" data-id="${ml.id}">Abrir lead</button>`:""}
+    </div></div>`;}).join("")}</div>`
+  :'<div class="card empty"><div class="big">Nenhuma abordagem registrada.</div>Gere a primeira acima e clique em “Registrar envio”.</div>'}`;
+  const sel=$("#abLead");if(sel)sel.addEventListener("change",e=>{abState.leadId=e.target.value;abState.texto=gerarTexto();renderAbordagens();});
+  const so=$("#abOferta");if(so)so.addEventListener("change",e=>{abState.oferta=e.target.value;abState.texto=gerarTexto();renderAbordagens();});
+  const seg=(id,chave)=>{const n=$(id);if(n)n.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;abState[chave]=b.dataset.v;abState.variacao=0;abState.texto=gerarTexto();renderAbordagens();});};
+  seg("#abCanal","canal");seg("#abObjetivo","objetivo");
+  const tx=$("#abTexto");if(tx)tx.addEventListener("input",e=>{abState.texto=e.target.value;});
+  const po=$("#prOferta");if(po)po.addEventListener("change",e=>{abState.oferta=e.target.value;renderAbordagens();});
+}
+function propostaTexto(){
+  const l=leadById(abState.leadId);if(!l)return "";
+  const oferta=$("#prOferta").value,valor=+$("#prValor").value||0,prazo=$("#prPrazo").value,
+    validade=+$("#prValidade").value||7,cond=$("#prCondicoes").value;
+  const desc=ofertaDesc(oferta);
+  return `PROPOSTA — ${l.empresa}\n\nOlá! Conforme conversamos, segue a proposta:\n\n• O que será feito: ${desc}.\n• Valor fechado: R$ ${valor.toLocaleString("pt-BR")}.\n• Prazo de entrega: ${prazo}.\n• Condições: ${cond}\n• Validade desta proposta: ${validade} dias (até ${fmtData(addDias(hojeISO(),validade))}).\n${abState.roiTexto?"\nRetorno estimado: "+abState.roiTexto+"\n":""}\nQualquer ajuste de escopo a gente conversa — a ideia é caber no seu momento e começar a trazer cliente rápido.\n\n${S.config.assinatura||S.config.nome}`;
+}
+/* ============ Tarefas / cadência ============ */
+function renderTarefas(){
+  const el=$("#tab-tarefas"),h=hojeISO();
+  const pend=tarefasPendentes().sort((a,b)=>a.data.localeCompare(b.data));
+  const atras=pend.filter(t=>t.data<h),hojeT=pend.filter(t=>t.data===h),prox=pend.filter(t=>t.data>h);
+  const feitas=S.tasks.filter(t=>t.done).slice(-8).reverse();
+  const bloco=(titulo,arr)=>arr.length?`<h2 class="sec">${titulo} (${arr.length})</h2><div class="grid">${arr.map(tarefaHTML).join("")}</div>`:"";
+  el.innerHTML=`
+  <div class="card"><h3>Nova tarefa</h3><form id="formTarefa"><div class="formgrid" style="margin-top:10px">
+    <div class="full"><label class="f">Título</label><input type="text" name="titulo" required placeholder="Ex.: Ligar para confirmar reunião"></div>
+    <div><label class="f">Lead (opcional)</label><select name="leadId"><option value="">Nenhum</option>${S.leads.map(l=>`<option value="${l.id}">${esc(l.empresa)}</option>`).join("")}</select></div>
+    <div><label class="f">Data</label><input type="date" name="data" value="${h}" required></div>
+  </div><button class="btn pri" style="margin-top:11px" type="submit">Criar tarefa</button></form></div>
+  ${bloco("Atrasadas",atras)}${bloco("Hoje",hojeT)}${bloco("Próximas",prox)}
+  ${!pend.length?'<div class="card empty" style="margin-top:14px"><div class="big">Nenhuma tarefa pendente.</div>Registre abordagens para a cadência D+2/D+5/D+10 nascer sozinha.</div>':""}
+  ${feitas.length?`<h2 class="sec">Concluídas recentemente</h2><div class="grid">${feitas.map(tarefaHTML).join("")}</div>`:""}`;
+  $("#formTarefa").addEventListener("submit",e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.target).entries());
+    S.tasks.push({id:uid(),titulo:d.titulo,leadId:d.leadId||"",data:d.data,done:false,auto:false});
+    save();render();toast("Tarefa criada.");});
+}
+/* ============ Mais: relatórios, campanhas, respostas, rota, ajuda ============ */
+let maisState={sub:"relatorios"};
+function renderMais(){
+  const el=$("#tab-mais");
+  const subs=[["relatorios","Relatórios"],["campanhas","Campanhas"],["respostas","Respostas"],["rota","Rota do dia"],["ajuda","Ajuda"]];
+  el.innerHTML=`<div class="seg" id="maisSeg" style="margin-bottom:14px">${subs.map(([v,t])=>`<button data-v="${v}" aria-pressed="${maisState.sub===v}">${t}</button>`).join("")}</div><div id="maisCorpo"></div>`;
+  $("#maisSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;maisState.sub=b.dataset.v;renderMais();});
+  ({relatorios:maisRelatorios,campanhas:maisCampanhas,respostas:maisRespostas,rota:maisRota,ajuda:maisAjuda}[maisState.sub])($("#maisCorpo"));
+}
+function tabelaConv(titulo,mapa){
+  const linhas=Object.entries(mapa).sort((a,b)=>b[1].env-a[1].env);
+  if(!linhas.length)return "";
+  return `<div class="card"><h3>${titulo}</h3><table><tr><th></th><th>Enviadas</th><th>Respostas</th><th>Taxa</th></tr>
+  ${linhas.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.env}</td><td>${v.resp}</td><td><strong>${v.env?Math.round(v.resp/v.env*100):0}%</strong></td></tr>`).join("")}</table></div>`;
+}
+function maisRelatorios(el){
+  const prob={"Novo":.05,"Qualificado":.1,"Contatado":.2,"Respondeu":.4,"Reunião":.6,"Proposta":.75,"Fechado":1,"Perdido":0};
+  const abertos=S.leads.filter(l=>!["Fechado","Perdido"].includes(l.etapa));
+  const totalPipe=abertos.reduce((a,l)=>a+(+l.valor||0),0);
+  const ponderado=abertos.reduce((a,l)=>a+(+l.valor||0)*(prob[l.etapa]||0),0);
+  const fechadoValor=S.leads.filter(l=>l.etapa==="Fechado").reduce((a,l)=>a+(+l.valor||0),0);
+  const porNicho={},porCanal={},porOferta={};
+  for(const m of S.messages){
+    const l=leadById(m.leadId);
+    const reg=(mapa,k)=>{mapa[k]=mapa[k]||{env:0,resp:0};mapa[k].env++;if(m.status==="respondeu")mapa[k].resp++;};
+    reg(porNicho,l?l.nicho:"(excluído)");reg(porCanal,m.canal);reg(porOferta,m.oferta||"—");
+  }
+  const perdas={};S.leads.filter(l=>l.etapa==="Perdido").forEach(l=>{const k=l.motivoPerda||"não informado";perdas[k]=(perdas[k]||0)+1;});
+  const diasSemana=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  const porDia={},porHora={};
+  for(const m of S.messages){if(m.status!=="respondeu")continue;
+    const d=diasSemana[new Date(m.data+"T12:00:00").getDay()];porDia[d]=(porDia[d]||0)+1;
+    if(m.hora){const hh=m.hora.slice(0,2)+"h";porHora[hh]=(porHora[hh]||0)+1;}}
+  const melhor=obj=>Object.entries(obj).sort((a,b)=>b[1]-a[1])[0];
+  const md=melhor(porDia),mh=melhor(porHora);
+  el.innerHTML=`
+  <div class="grid kpis">
+    <div class="card kpi"><div class="n">R$ ${totalPipe.toLocaleString("pt-BR")}</div><div class="l">Pipeline aberto</div><div class="s">${abertos.length} oportunidades</div></div>
+    <div class="card kpi"><div class="n">R$ ${Math.round(ponderado).toLocaleString("pt-BR")}</div><div class="l">Previsão ponderada</div><div class="s">Valor × chance da etapa</div></div>
+    <div class="card kpi"><div class="n">R$ ${fechadoValor.toLocaleString("pt-BR")}</div><div class="l">Já fechado</div><div class="s">${S.leads.filter(l=>l.etapa==="Fechado").length} clientes</div></div>
+    <div class="card kpi"><div class="n">${S.messages.length?Math.round(S.messages.filter(m=>m.status==="respondeu").length/S.messages.length*100):0}%</div><div class="l">Taxa de resposta</div><div class="s">${S.messages.length} abordagens registradas</div></div>
+  </div>
+  <div class="grid cols2" style="margin-top:12px">
+    ${tabelaConv("Conversão por nicho",porNicho)||'<div class="card empty">Sem abordagens ainda para medir conversão.</div>'}
+    ${tabelaConv("Conversão por canal",porCanal)}
+    ${tabelaConv("Conversão por oferta",porOferta)}
+    <div class="card"><h3>Motivos de perda</h3>
+    ${Object.keys(perdas).length?`<table>${Object.entries(perdas).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td><strong>${v}</strong></td></tr>`).join("")}</table>`:'<p class="mut">Nenhum lead perdido registrado.</p>'}
+    <h3 style="margin-top:16px">Quando respondem mais</h3>
+    ${md?`<p>Melhor dia: <strong>${esc(md[0])}</strong> (${md[1]} respostas)${mh?` · melhor horário: <strong>${esc(mh[0])}</strong> (${mh[1]})`:""}.</p>`:'<p class="mut">Ainda sem respostas registradas para apontar padrão.</p>'}
+    </div>
+  </div>`;
+}
+function maisCampanhas(el){
+  el.innerHTML=`
+  <div class="card"><h3>Nova campanha / segmento</h3>
+  <form id="formCampanha"><div class="formgrid" style="margin-top:10px">
+    <div><label class="f">Nome</label><input type="text" name="nome" required placeholder="Ex.: Farmácias Guarulhos — site"></div>
+    <div><label class="f">Nicho</label><select name="nicho">${Object.keys(NICHOS).map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
+    <div><label class="f">Cidade</label><input type="text" name="cidade"></div>
+    <div><label class="f">Oferta</label><select name="oferta">${S.config.ofertas.map(o=>`<option>${esc(o.nome)}</option>`).join("")}</select></div>
+    <div><label class="f">Meta de abordagens</label><input type="number" name="meta" min="1" value="30"></div>
+  </div><button class="btn pri" style="margin-top:11px" type="submit">Criar campanha</button></form>
+  <p class="small mut">Ao criar, os leads que combinam nicho+cidade entram automaticamente. Depois filtre em Leads → Campanha.</p></div>
+  <div class="grid" style="margin-top:12px">${S.campaigns.map(c=>{
+    const leads=S.leads.filter(l=>l.campanhaId===c.id);
+    const ids=new Set(leads.map(l=>l.id));
+    const env=S.messages.filter(m=>ids.has(m.leadId)).length;
+    const resp=S.messages.filter(m=>ids.has(m.leadId)&&m.status==="respondeu").length;
+    const pct=Math.min(100,Math.round(env/(c.meta||1)*100));
+    return `<div class="card"><div class="row"><strong class="grow">${esc(c.nome)}</strong>
+      <button class="btn sm" data-act="ver-campanha" data-id="${c.id}">Ver leads</button>
+      <button class="btn sm danger" data-act="excluir-campanha" data-id="${c.id}">Excluir</button></div>
+      <div class="small mut">${esc(c.nicho)}${c.cidade?" · "+esc(c.cidade):""} · ${esc(c.oferta)} · ${leads.length} leads · ${resp} respostas</div>
+      <div class="bar" style="margin-top:9px"><i style="width:${pct}%"></i></div>
+      <div class="small mut" style="margin-top:5px">${env} de ${c.meta} abordagens (${pct}%)</div></div>`;}).join("")
+    ||'<div class="card empty"><div class="big">Nenhuma campanha.</div>Crie a primeira acima para organizar a prospecção por segmento.</div>'}</div>`;
+  $("#formCampanha").addEventListener("submit",e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.target).entries());
+    const c={id:uid(),nome:d.nome,nicho:d.nicho,cidade:d.cidade,oferta:d.oferta,meta:+d.meta||30};
+    S.campaigns.push(c);
+    let n=0;S.leads.forEach(l=>{if(l.nicho===c.nicho&&(!c.cidade||normTxt(l.cidade).includes(normTxt(c.cidade)))){l.campanhaId=c.id;n++;}});
+    save();renderMais();toast("Campanha criada com "+n+" lead(s).");});
+}
+function maisRespostas(el){
+  el.innerHTML=`<p class="mut" style="margin-top:0">Variáveis aceitas: {empresa} {nicho} {cidade} {dor} {oferta} {nome} {assinatura}. Uso rápido fica na aba Abordagens.</p>
+  <div class="grid">${S.respostas.map((r,i)=>`<div class="card">
+    <label class="f">Título</label><input type="text" data-resp-titulo="${i}" value="${esc(r.titulo)}">
+    <label class="f" style="margin-top:9px">Texto</label><textarea data-resp-texto="${i}">${esc(r.texto)}</textarea>
+    <div class="row" style="margin-top:9px"><button class="btn sm danger" data-act="excluir-resposta" data-i="${i}">Excluir</button></div>
+  </div>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="nova-resposta">Nova resposta</button>
+  <button class="btn pri" data-act="salvar-respostas">Salvar respostas</button></div>`;
+}
+let rotaOrdem="score";
+function maisRota(el){
+  const arr=S.leads.filter(l=>!l.optout&&!["Fechado","Perdido"].includes(l.etapa)&&(l.endereco||l.cidade));
+  const grupos={};
+  arr.forEach(l=>{const k=(l.cidade||"Sem cidade");(grupos[k]=grupos[k]||[]).push(l);});
+  el.innerHTML=`
+  <div class="row"><p class="mut grow" style="margin:0">Leads para visita presencial, agrupados por cidade. Toque em “Rota” para abrir o caminho no Maps.</p>
+  <select id="rotaOrdem" style="width:auto"><option value="score" ${rotaOrdem==="score"?"selected":""}>Maior score</option>
+  <option value="nome" ${rotaOrdem==="nome"?"selected":""}>Nome</option>
+  <option value="etapa" ${rotaOrdem==="etapa"?"selected":""}>Etapa</option></select></div>
+  ${Object.keys(grupos).length?Object.entries(grupos).map(([cidade,leads])=>{
+    const ord=[...leads].sort((a,b)=>rotaOrdem==="nome"?a.empresa.localeCompare(b.empresa):
+      rotaOrdem==="etapa"?ETAPAS.indexOf(a.etapa)-ETAPAS.indexOf(b.etapa):scoreLead(b).total-scoreLead(a).total);
+    return `<h2 class="sec">${esc(cidade)} (${leads.length})</h2><div class="grid">${ord.map(l=>{
+      const dest=encodeURIComponent([l.empresa,l.endereco,l.cidade].filter(Boolean).join(", "));
+      return `<div class="card lead-card"><div class="grow"><h3>${esc(l.empresa)}</h3>
+      <div class="small mut">${esc(l.endereco||"sem endereço detalhado")} · ${esc(l.etapa)}</div>
+      <div class="small">${l.telefone?esc(fmtTel(l.telefone)):""}</div></div>${scoreBadge(l)}
+      <div class="row"><a class="btn sm pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${dest}">Rota</a>
+      <button class="btn sm" data-act="abrir-lead" data-id="${l.id}">Lead</button></div></div>`;}).join("")}</div>`;}).join("")
+  :'<div class="card empty" style="margin-top:12px"><div class="big">Nada para visitar ainda.</div>Leads com endereço/cidade aparecem aqui.</div>'}`;
+  $("#rotaOrdem").addEventListener("change",e=>{rotaOrdem=e.target.value;renderMais();});
+}
+function maisAjuda(el){
+  el.innerHTML=`<div class="card">
+  <h3>Rotina diária em 5 passos</h3>
+  <ol style="padding-left:20px;display:grid;gap:9px">
+    <li><strong>Buscar</strong> — escolha um nicho e uma cidade e adicione as empresas (priorize quem tem telefone e está sem site: score alto).</li>
+    <li><strong>Qualificar</strong> — abra o lead, confira no Google/Maps/Instagram pelos botões de pesquisa e marque a auditoria de presença digital. O que falta vira argumento de venda.</li>
+    <li><strong>Abordar</strong> — na aba Abordagens, gere a mensagem, revise, envie no WhatsApp e clique em “Registrar envio”. Isso agenda os follow-ups sozinho.</li>
+    <li><strong>Follow-up</strong> — todo dia, zere a lista de Tarefas (D+2, D+5, D+10). Respondeu? Marque no histórico para cancelar a cadência e mover o lead.</li>
+    <li><strong>Proposta</strong> — gere a proposta rápida com valor e validade, registre o envio e acompanhe o alerta de vencimento no Início.</li>
+  </ol>
+  <h3 style="margin-top:18px">Atalhos de teclado</h3>
+  <table><tr><td><strong>Ctrl+K</strong></td><td>Busca global de leads</td></tr>
+  <tr><td><strong>1–7</strong></td><td>Trocar de aba (Início, Buscar, Leads, Pipeline, Abordagens, Mais, Config)</td></tr>
+  <tr><td><strong>Esc</strong></td><td>Fechar detalhe do lead / busca</td></tr></table>
+  <h3 style="margin-top:18px">Dicas que fecham</h3>
+  <ul style="padding-left:20px;display:grid;gap:7px">
+    <li>Meta diária pequena e constante vence maratona: 10 abordagens/dia = 200/mês.</li>
+    <li>Personalize a primeira linha com algo real da empresa (auditoria ajuda).</li>
+    <li>Quem pediu para não ser contatado: marque “não contatar” e respeite.</li>
+    <li>Faça backup JSON toda semana em Config — os dados vivem neste navegador.</li>
+  </ul></div>`;
+}
+/* ============ Configurações ============ */
+function renderConfig(){
+  const el=$("#tab-config"),c=S.config;
+  el.innerHTML=`
+  <h2 class="sec">Seus dados (usados nas mensagens)</h2>
+  <div class="card"><form id="formConfig"><div class="formgrid">
+    <div><label class="f">Seu nome</label><input type="text" name="nome" value="${esc(c.nome)}"></div>
+    <div><label class="f">Empresa</label><input type="text" name="empresa" value="${esc(c.empresa)}"></div>
+    <div><label class="f">Seu WhatsApp</label><input type="tel" name="whatsapp" value="${esc(c.whatsapp)}" placeholder="(11) 99999-9999"></div>
+    <div><label class="f">Seu Instagram</label><input type="text" name="instagram" value="${esc(c.instagram)}"></div>
+    <div><label class="f">Oferta padrão</label><select name="oferta">${c.ofertas.map(o=>`<option ${o.nome===c.oferta?"selected":""}>${esc(o.nome)}</option>`).join("")}</select></div>
+    <div><label class="f">Meta diária de abordagens</label><input type="number" name="meta" min="1" max="200" value="${c.meta}"></div>
+    <div class="full"><label class="f">Assinatura</label><textarea name="assinatura" style="min-height:64px">${esc(c.assinatura)}</textarea></div>
+  </div><button class="btn pri" style="margin-top:12px" type="submit">Salvar configurações</button></form></div>
+
+  <h2 class="sec">Catálogo de ofertas</h2>
+  <div class="grid">${c.ofertas.map((o,i)=>`<div class="card"><div class="formgrid">
+    <div><label class="f">Nome</label><input type="text" data-of-nome="${i}" value="${esc(o.nome)}"></div>
+    <div><label class="f">Preço base (R$)</label><input type="number" data-of-preco="${i}" min="0" step="10" value="${+o.preco||0}"></div>
+    <div class="full"><label class="f">Descrição (entra na mensagem como {oferta})</label><input type="text" data-of-desc="${i}" value="${esc(o.desc)}"></div>
+    <div><label class="f">Prazo</label><input type="text" data-of-prazo="${i}" value="${esc(o.prazo)}"></div>
+    <div class="row" style="align-items:flex-end"><button class="btn sm danger" data-act="excluir-oferta" data-i="${i}">Excluir oferta</button></div>
+  </div></div>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="nova-oferta">Nova oferta</button>
+  <button class="btn pri" data-act="salvar-ofertas">Salvar catálogo</button></div>
+
+  <h2 class="sec">Backup e dados</h2>
+  <div class="card">
+    <p class="small mut" style="margin-top:0">Tudo fica salvo neste navegador/aparelho. O JSON é sua forma de migrar para outro aparelho e de não perder nada.</p>
+    <div class="row">
+      <button class="btn pri" data-act="exportar-json">Exportar backup JSON</button>
+      <label class="btn" for="importJson" style="cursor:pointer">Importar backup JSON</label>
+      <input type="file" id="importJson" accept=".json,application/json" hidden>
+      <button class="btn" data-act="exemplos">Carregar exemplos</button>
+      ${S.leads.some(l=>l.exemplo)?'<button class="btn danger" data-act="remover-exemplos">Remover exemplos</button>':""}
+      <button class="btn danger" data-act="apagar-tudo">Apagar tudo</button>
+    </div>
+    <p class="small mut">${S.leads.length} leads · ${S.messages.length} abordagens · ${S.tasks.length} tarefas · ${S.campaigns.length} campanhas</p>
+  </div>`;
+  $("#formConfig").addEventListener("submit",e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.target).entries());d.meta=Math.max(1,+d.meta||10);
+    Object.assign(S.config,d);save();render();toast("Configurações salvas.");});
+  $("#importJson").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+    f.text().then(txt=>{try{const d=JSON.parse(txt);
+      if(!d||!Array.isArray(d.leads))throw new Error("formato");
+      if(!confirm("Importar backup? Isso substitui os dados atuais ("+S.leads.length+" leads) pelos do arquivo ("+d.leads.length+" leads)."))return;
+      S=d;S.campaigns=S.campaigns||[];S.messages=S.messages||[];S.tasks=S.tasks||[];
+      localStorage.setItem(LS_KEY,JSON.stringify(S));location.reload();
+    }catch(err){toast("Arquivo inválido — não é um backup do Prospecta.");}});});
+}
+function baixar(nome,conteudo,tipo){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo||"text/plain;charset=utf-8"}));
+  a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function carregarExemplos(){
+  const ex=[
+   {empresa:"Farmácia Vida Nova (exemplo)",nicho:"Farmácias",cidade:"Guarulhos",telefone:"(11) 98765-1001",site:"",endereco:"Av. Central, 420, Centro",etapa:"Novo",valor:1490},
+   {empresa:"Restaurante Sabor da Casa (exemplo)",nicho:"Restaurantes",cidade:"São Paulo",telefone:"(11) 98765-1002",site:"https://instagram.com/exemplo",instagram:"@sabordacasa.exemplo",endereco:"Rua das Flores, 88",etapa:"Contatado",valor:1290},
+   {empresa:"Clínica Sorriso (exemplo)",nicho:"Clínicas",cidade:"Osasco",telefone:"(11) 98765-1003",email:"contato@clinicasorriso.exemplo",site:"",endereco:"Av. Saúde, 1000",etapa:"Respondeu",valor:2490},
+   {empresa:"Pet Shop AuQmia (exemplo)",nicho:"Pet shops",cidade:"São Paulo",telefone:"(11) 98765-1004",site:"",endereco:"Rua dos Bichos, 55",etapa:"Qualificado",valor:990},
+   {empresa:"Oficina do Zé (exemplo)",nicho:"Oficinas",cidade:"Mogi das Cruzes",telefone:"(11) 98765-1005",site:"",endereco:"Estrada Velha, km 3",etapa:"Novo",valor:1490},
+   {empresa:"Loja Bella Moda (exemplo)",nicho:"Lojas de roupas",cidade:"Guarulhos",telefone:"(11) 98765-1006",instagram:"@bellamoda.exemplo",site:"",endereco:"Shopping Centro, loja 12",etapa:"Proposta",valor:1290}
+  ];
+  let n=0;ex.forEach(d=>{d.fonte="Exemplo";d.exemplo=true;if(!jaExiste(d)){S.leads.unshift(novoLead(d));n++;}});
+  save();render();toast(n?n+" exemplos carregados (remova quando quiser).":"Exemplos já estavam carregados.");
+}
+async function copiar(txt){
+  try{await navigator.clipboard.writeText(txt);toast("Copiado!");}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");ta.remove();toast("Copiado!");}
+}
+/* ============ ações globais ============ */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const act=b.dataset.act,id=b.dataset.id,l=id?leadById(id):null;
+  if(act==="ir")irTab(b.dataset.tab);
+  else if(act==="exemplos")carregarExemplos();
+  else if(act==="remover-exemplos"){const ids=new Set(S.leads.filter(x=>x.exemplo).map(x=>x.id));
+    S.leads=S.leads.filter(x=>!x.exemplo);S.messages=S.messages.filter(m=>!ids.has(m.leadId));
+    S.tasks=S.tasks.filter(t=>!ids.has(t.leadId));save();render();toast("Exemplos removidos.");}
+  else if(act==="abrir-lead")abrirLead(id);
+  else if(act==="fechar-drawer")fecharDrawer();
+  else if(act==="abordar"&&l){abState.leadId=id;abState.objetivo=l.etapa==="Novo"?"Primeiro contato":"Follow-up";
+    abState.texto=gerarTexto();fecharDrawer();irTab("abordagens");}
+  else if(act==="mover"&&l){const i=ETAPAS.indexOf(l.etapa)+(+b.dataset.dir);
+    if(i>=0&&i<ETAPAS.length){moverEtapa(l,ETAPAS[i]);render();}}
+  else if(act==="reagendar"){const t=S.tasks.find(x=>x.id===id);if(t){t.data=addDias(hojeISO(),+b.dataset.dias);save();render();toast("Reagendado para "+fmtData(t.data)+".");}}
+  else if(act==="retry-osm")buscarOSM();
+  else if(act==="add-osm"){const x=buscaState.resultados[+b.dataset.i];
+    if(x&&!jaExiste(x)){S.leads.unshift(novoLead(x));save();render();toast("Adicionado: "+x.empresa);}}
+  else if(act==="add-todos-osm"){let n=0;buscaState.resultados.forEach(x=>{if(!jaExiste(x)){S.leads.unshift(novoLead(x));n++;}});
+    save();render();toast(n+" leads adicionados.");}
+  else if(act==="add-cnpj"){const x=buscaState.cnpjResultado;
+    if(x&&!jaExiste(x)){S.leads.unshift(novoLead(x));save();render();toast("Adicionado: "+x.empresa);}}
+  else if(act==="importar-csv"){let n=0;(buscaState.csvPrevia?.itens||[]).forEach(x=>{if(!jaExiste(x)){S.leads.unshift(novoLead(x));n++;}});
+    buscaState.csvPrevia=null;save();render();toast(n+" leads importados.");}
+  else if(act==="exportar-csv"){
+    const cab="empresa;contato;telefone;email;nicho;cidade;site;etapa;score;valor";
+    const linhas=leadsFiltrados().map(x=>[x.empresa,x.contato,x.telefone,x.email,x.nicho,x.cidade,x.site,x.etapa,scoreLead(x).total,x.valor||0]
+      .map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";"));
+    baixar("prospecta-leads.csv","\ufeff"+cab+"\n"+linhas.join("\n"),"text/csv;charset=utf-8");toast("CSV exportado.");}
+  else if(act==="lote-etapa"){const nova=$("#loteEtapa").value;let n=0;
+    leadFiltro.sel.forEach(sid=>{const x=leadById(sid);if(x){moverEtapa(x,nova);n++;}});
+    leadFiltro.sel.clear();save();render();toast(n+" leads movidos para "+nova+".");}
+  else if(act==="lote-excluir"){if(!confirm("Excluir "+leadFiltro.sel.size+" lead(s) selecionado(s)? Não tem desfazer."))return;
+    const ids=leadFiltro.sel;S.leads=S.leads.filter(x=>!ids.has(x.id));
+    S.messages=S.messages.filter(m=>!ids.has(m.leadId));S.tasks=S.tasks.filter(t=>!ids.has(t.leadId));
+    ids.clear();save();render();toast("Leads excluídos.");}
+  else if(act==="lote-limpar"){leadFiltro.sel.clear();render();}
+  else if(act==="excluir-lead"&&l){if(!confirm("Excluir "+l.empresa+"? Não tem desfazer."))return;
+    S.leads=S.leads.filter(x=>x.id!==id);S.messages=S.messages.filter(m=>m.leadId!==id);
+    S.tasks=S.tasks.filter(t=>t.leadId!==id);save();fecharDrawer();render();toast("Lead excluído.");}
+  else if(act==="optout"&&l){l.optout=!l.optout;
+    if(l.optout){S.tasks=S.tasks.filter(t=>!(t.leadId===id&&t.auto&&!t.done));
+      atividade(l,"Marcado como NÃO CONTATAR (opt-out). Cadências automáticas canceladas.","sistema");}
+    else atividade(l,"Opt-out removido — contato reativado.","sistema");
+    save();render();renderDrawer();}
+  else if(act==="add-nota"&&l){const v=$("#novaNota").value.trim();if(!v)return;
+    atividade(l,v,"nota");save();renderDrawer();}
+  else if(act==="reuniao-gcal"||act==="reuniao-ics"){
+    const v=$("#reuniaoQuando").value;if(!v){toast("Escolha data e hora da reunião.");return;}
+    const ini=new Date(v),fim=new Date(ini.getTime()+30*60000);
+    const f=d=>d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+    const titulo="Reunião com "+l.empresa+" — "+S.config.empresa;
+    if(act==="reuniao-gcal")window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(titulo)+"&dates="+f(ini)+"/"+f(fim)+"&details="+encodeURIComponent("Qualificação: "+JSON.stringify(l.qualif||{}))," _blank");
+    else baixar("reuniao-"+normTxt(l.empresa).replace(/\s+/g,"-")+".ics",
+      "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:"+uid()+"@prospecta\r\nDTSTAMP:"+f(new Date())+"\r\nDTSTART:"+f(ini)+"\r\nDTEND:"+f(fim)+"\r\nSUMMARY:"+titulo+"\r\nEND:VEVENT\r\nEND:VCALENDAR","text/calendar");
+    atividade(l,"Reunião agendada para "+ini.toLocaleString("pt-BR")+".","reuniao");
+    if(l.etapa!=="Fechado")moverEtapa(l,"Reunião");save();render();renderDrawer();toast("Reunião registrada.");}
+  else if(act==="ab-variacao"){abState.variacao++;abState.texto=gerarTexto();renderAbordagens();}
+  else if(act==="ab-regenerar"){abState.texto=gerarTexto();renderAbordagens();toast("Mensagem regenerada.");}
+  else if(act==="ab-copiar")copiar($("#abTexto").value);
+  else if(act==="ab-registrar"){
+    const lead=leadById(abState.leadId);if(!lead)return;
+    if(lead.optout){toast("Lead em opt-out — não registrar abordagem.");return;}
+    const texto=$("#abTexto").value.trim();if(!texto){toast("Mensagem vazia.");return;}
+    const agora=new Date();
+    S.messages.push({id:uid(),leadId:lead.id,canal:abState.canal,objetivo:abState.objetivo,
+      oferta:abState.oferta,texto,data:hojeISO(),
+      hora:String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0"),status:"enviada"});
+    atividade(lead,"Abordagem enviada ("+abState.canal+" · "+abState.objetivo+" · "+abState.oferta+").","abordagem");
+    if(lead.etapa==="Novo")moverEtapa(lead,"Contatado");
+    [2,5,10].forEach(d=>S.tasks.push({id:uid(),leadId:lead.id,auto:true,done:false,
+      data:addDias(hojeISO(),d),titulo:"Follow-up D+"+d+" — "+lead.empresa+" (se não responder)"}));
+    lead.followup=addDias(hojeISO(),2);
+    save();render();toast("Envio registrado. Cadência D+2/D+5/D+10 agendada.");}
+  else if(act==="msg-respondeu"||act==="msg-sem-resposta"){
+    const m=S.messages.find(x=>x.id===id);if(!m)return;
+    m.status=act==="msg-respondeu"?"respondeu":"sem resposta";
+    const lead=leadById(m.leadId);
+    if(lead&&act==="msg-respondeu"){
+      S.tasks=S.tasks.filter(t=>!(t.leadId===lead.id&&t.auto&&!t.done));
+      atividade(lead,"Respondeu à abordagem ("+m.canal+"). Cadência cancelada.","resposta");
+      if(["Novo","Qualificado","Contatado"].includes(lead.etapa))moverEtapa(lead,"Respondeu");
+    }
+    save();render();toast(act==="msg-respondeu"?"Resposta registrada. Bora fechar!":"Marcado como sem resposta.");}
+  else if(act==="copiar-texto"){const m=S.messages.find(x=>x.id===id);if(m)copiar(m.texto);}
+  else if(act==="copiar-resposta"){const r=S.respostas[+b.dataset.i],lead=leadById(abState.leadId);
+    copiar(lead?aplicarVars(r.texto,lead,abState.oferta).replaceAll("{assinatura_empresa}",S.config.empresa||""):r.texto);}
+  else if(act==="pr-gerar"){$("#prTextoBox").innerHTML='<div class="msgbox" style="margin-top:12px">'+esc(propostaTexto())+'</div><div class="row" style="margin-top:9px"><button class="btn pri" data-act="pr-copiar">Copiar proposta</button></div>';}
+  else if(act==="pr-copiar")copiar(propostaTexto());
+  else if(act==="pr-imprimir"){
+    let pa=document.querySelector(".print-area");if(!pa){pa=document.createElement("div");pa.className="print-area";document.body.appendChild(pa);}
+    pa.innerHTML="<h1>Proposta — "+esc((leadById(abState.leadId)||{}).empresa||"")+"</h1><pre style='white-space:pre-wrap;font:inherit'>"+esc(propostaTexto())+"</pre>";
+    window.print();}
+  else if(act==="pr-registrar"){
+    const lead=leadById(abState.leadId);if(!lead)return;
+    const valor=+$("#prValor").value||0,validade=addDias(hojeISO(),+$("#prValidade").value||7);
+    lead.proposta={oferta:$("#prOferta").value,valor,validade,data:hojeISO()};
+    lead.valor=valor;
+    atividade(lead,"Proposta enviada: "+lead.proposta.oferta+" · R$ "+valor.toLocaleString("pt-BR")+" · válida até "+fmtData(validade)+".","proposta");
+    moverEtapa(lead,"Proposta");
+    S.tasks.push({id:uid(),leadId:lead.id,auto:true,done:false,data:addDias(hojeISO(),2),
+      titulo:"Follow-up da proposta — "+lead.empresa});
+    save();render();toast("Proposta registrada. Lead em Proposta, validade "+fmtData(validade)+".");}
+  else if(act==="roi-calcular"){
+    const horas=+$("#roiHoras").value||0,custo=+$("#roiCusto").value||0,
+      ticket=+$("#roiTicket").value||0,clientes=+$("#roiClientes").value||0;
+    const economia=horas*custo,receita=ticket*clientes,total=economia+receita;
+    abState.roiTexto="economia de R$ "+economia.toLocaleString("pt-BR")+"/mês em horas da equipe + até R$ "+receita.toLocaleString("pt-BR")+"/mês em clientes novos = R$ "+total.toLocaleString("pt-BR")+"/mês de retorno potencial.";
+    $("#roiResultado").innerHTML="<strong>"+esc(abState.roiTexto)+'</strong> <button class="btn sm pri" data-act="roi-inserir">Inserir na mensagem</button>';}
+  else if(act==="roi-inserir"){const tx=$("#abTexto");
+    if(tx){tx.value=tx.value+"\n\nNa prática: "+abState.roiTexto;abState.texto=tx.value;toast("Inserido na mensagem.");window.scrollTo({top:0,behavior:"smooth"});}}
+  else if(act==="ver-campanha"){leadFiltro.campanha=id;irTab("leads");}
+  else if(act==="excluir-campanha"){if(!confirm("Excluir a campanha? Os leads continuam."))return;
+    S.campaigns=S.campaigns.filter(c=>c.id!==id);S.leads.forEach(x=>{if(x.campanhaId===id)x.campanhaId="";});
+    save();renderMais();}
+  else if(act==="nova-resposta"){S.respostas.push({titulo:"Nova resposta",texto:""});save();renderMais();}
+  else if(act==="excluir-resposta"){S.respostas.splice(+b.dataset.i,1);save();renderMais();}
+  else if(act==="salvar-respostas"){
+    S.respostas=S.respostas.map((r,i)=>({titulo:document.querySelector('[data-resp-titulo="'+i+'"]').value,
+      texto:document.querySelector('[data-resp-texto="'+i+'"]').value}));
+    save();toast("Respostas salvas.");}
+  else if(act==="nova-oferta"){S.config.ofertas.push({nome:"Nova oferta",desc:"uma solução sob medida para a empresa",preco:990,prazo:"7 dias"});save();renderConfig();}
+  else if(act==="excluir-oferta"){if(S.config.ofertas.length<=1){toast("Mantenha pelo menos uma oferta.");return;}
+    S.config.ofertas.splice(+b.dataset.i,1);save();renderConfig();}
+  else if(act==="salvar-ofertas"){
+    S.config.ofertas=S.config.ofertas.map((o,i)=>({
+      nome:document.querySelector('[data-of-nome="'+i+'"]').value.trim()||o.nome,
+      desc:document.querySelector('[data-of-desc="'+i+'"]').value,
+      preco:+document.querySelector('[data-of-preco="'+i+'"]').value||0,
+      prazo:document.querySelector('[data-of-prazo="'+i+'"]').value}));
+    if(!S.config.ofertas.some(o=>o.nome===S.config.oferta))S.config.oferta=S.config.ofertas[0].nome;
+    save();render();toast("Catálogo salvo.");}
+  else if(act==="exportar-json")baixar("prospecta-backup-"+hojeISO()+".json",JSON.stringify(S,null,2),"application/json");
+  else if(act==="apagar-tudo"){
+    if(!confirm("Apagar TODOS os dados do Prospecta neste aparelho?"))return;
+    if(!confirm("Tem certeza mesmo? Sem backup JSON, não há como recuperar."))return;
+    localStorage.removeItem(LS_KEY);location.reload();}
+});
+document.addEventListener("change",e=>{
+  const c=e.target.closest("[data-act-check]");if(!c)return;
+  if(c.dataset.actCheck==="tarefa"){const t=S.tasks.find(x=>x.id===c.dataset.id);
+    if(t){t.done=c.checked;save();render();}}
+  else if(c.dataset.actCheck==="sel-lead"){
+    if(c.checked)leadFiltro.sel.add(c.dataset.id);else leadFiltro.sel.delete(c.dataset.id);
+    renderLeads();}
+});
+/* ============ busca global + atalhos ============ */
+const bgInput=$("#buscaGlobal");
+const bgBox=document.createElement("div");bgBox.id="bgResultados";document.body.appendChild(bgBox);
+function fecharBusca(){bgBox.style.display="none";}
+bgInput.addEventListener("input",()=>{
+  const q=normTxt(bgInput.value);
+  if(q.length<2){fecharBusca();return;}
+  const res=S.leads.filter(l=>normTxt(l.empresa+" "+l.telefone+" "+l.nicho+" "+l.cidade).includes(q)).slice(0,8);
+  const r=bgInput.getBoundingClientRect();
+  bgBox.style.left=Math.max(8,r.right-420)+"px";bgBox.style.top=(r.bottom+8)+"px";
+  bgBox.innerHTML=res.length?res.map(l=>`<button data-bg-lead="${l.id}"><strong>${esc(l.empresa)}</strong>
+    <span class="mut small">· ${esc(l.nicho)} · ${esc(l.etapa)} · score ${scoreLead(l).total}</span></button>`).join("")
+    :'<button disabled>Nenhum lead encontrado.</button>';
+  bgBox.style.display="block";
+});
+bgBox.addEventListener("click",e=>{const b=e.target.closest("[data-bg-lead]");
+  if(b){fecharBusca();bgInput.value="";abrirLead(b.dataset.bgLead);}});
+document.addEventListener("click",e=>{if(!bgBox.contains(e.target)&&e.target!==bgInput)fecharBusca();});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();bgInput.focus();bgInput.select();return;}
+  if(e.key==="Escape"){fecharDrawer();fecharBusca();return;}
+  const tag=(e.target.tagName||"").toLowerCase();
+  if(["input","textarea","select"].includes(tag)||e.target.isContentEditable)return;
+  const abas=["inicio","buscar","leads","pipeline","abordagens","mais","config"];
+  const n=parseInt(e.key);if(n>=1&&n<=7)irTab(abas[n-1]);
+});
+render();
+</script>
+</body>
+</html>
